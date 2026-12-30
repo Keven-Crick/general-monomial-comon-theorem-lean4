@@ -1,0 +1,52 @@
+name = "general_monomial_comon"
+version = "1.0.0"
+defaultTargets = ["All", "Audit"]
+moreLeanArgs = ["-DElab.async=false"]
+
+[[lean_lib]]
+name = "MonomialRank"
+
+[[lean_lib]]
+name = "Span"
+
+[[lean_lib]]
+name = "Detect"
+
+[[lean_lib]]
+name = "Six"
+
+[[lean_lib]]
+name = "Cases"
+
+[[lean_lib]]
+name = "Basis"
+
+[[lean_lib]]
+name = "Words"
+
+[[lean_lib]]
+name = "Drop"
+
+[[lean_lib]]
+name = "Step"
+
+[[lean_lib]]
+name = "Lower"
+
+[[lean_lib]]
+name = "Upper"
+
+[[lean_lib]]
+name = "Numbers"
+
+[[lean_lib]]
+name = "Polynomial"
+
+[[lean_lib]]
+name = "Counts"
+
+[[lean_lib]]
+name = "All"
+
+[[lean_lib]]
+name = "Audit"

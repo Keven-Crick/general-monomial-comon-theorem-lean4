@@ -1,0 +1,262 @@
+{
+ "about": "Exact provenance of repro/lean/ relative to the settled Dual-ISA reference archive (df88a50c...). Zero theorem statements, types, definitions, imports, or mathematical claims were altered (edited_theorem_type_lines = 0). Seventeen files are 100% byte-identical; 10 MonomialRank/*.lean files received strictly 10 comment-only public-hygiene edits (verified via sha256_without_comments); 3 general-proof modules (Words.lean:89, Drop.lean:24 & 101, Numbers.lean:66) received strictly 4 tactic-body lines eliminating all 5 Lean 4.37.0 compiler warnings under lake --wfail build (zero theorem-type changes); Audit.lean was expanded from 353 to all 427/427 public #print axioms; and a minimal zero-dependency lakefile.toml (packages = []) was added. The warning-free public tree was verified on x86_64 via lake --wfail build All Audit (0 warnings), 427/427 byte-identical axiom audit (175a2be6...), lake env leanchecker -v --fresh All, leanexport (43,829,422 bytes, 873,192 lines, SHA-256 0abacfea...), and the independent Rust kernel nanoda 0.4.31 (4,166 declarations, 0 type errors, unpermitted_axiom_hard_error = true), alongside the settled Dual-ISA (x86_64 + aarch64) pre-polish cross-ISA digest (b6d20fbc...).",
+ "reference_archive": {
+  "sha256": "df88a50c45c16a8f7b43493c6066009c63e427214b79f341072a81312527c979",
+  "lean_files_before": 31,
+  "lean_files_after": 32,
+  "sources_sha256_of_sums_before": "d3780402e1e957822a8f83c42b1f20c9b0ac64390a884cb117edddfa2fe67bae",
+  "sources_sha256_of_sums_after": "59a43f752332abb2a126b59655d1da65a63653260dc442ce3bc1b2f7ece87ac2"
+ },
+ "edited_theorem_type_lines": 0,
+ "edited_tactic_warning_fix_lines": 4,
+ "compiler_warnings_eliminated": 5,
+ "edited_lean_comment_lines": 10,
+ "post_polish_kernel_verification": {
+  "isa": "x86_64",
+  "qualification": "x86_64 warning-free public-tree verification alongside settled Dual-ISA (x86_64 + aarch64) pre-polish suite",
+  "build_warnings": 0,
+  "exporter": "leanexport (Lean 4.37.0)",
+  "exported_roots": 427,
+  "export_bytes": 43829422,
+  "export_lines": 873192,
+  "export_sha256": "0abacfea0cb7f28c4382d14c1ea4a6db670adfc50c0d877f1eadf2bc9bc72ff6",
+  "axiom_audit_427_sha256_before": "175a2be68376d4cc6b7f64790cd2f4ee291cf9d791adea62a241acc961d9cd2a",
+  "axiom_audit_427_sha256_after": "175a2be68376d4cc6b7f64790cd2f4ee291cf9d791adea62a241acc961d9cd2a",
+  "dual_isa_prescrub_cross_isa_digest": "b6d20fbc87340af47bca2169013102a1717cba6c434133e8c46f947425415f7f",
+  "nanoda_version": "0.4.31",
+  "nanoda_hard_error_mode": true,
+  "nanoda_declarations": 4166,
+  "nanoda_type_errors": 0,
+  "nanoda_permitted_axioms": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "unchanged": {
+  "All.lean": "20d90f37328b58fcf49a0a0f0b5edc30ac5e279a6547a7c3b87344ffea6b5f3f",
+  "Basis.lean": "40b8ccae108d1dd43dbb2727e94a5118d63ad3e5eeb7b63831d086827a2d77db",
+  "Cases.lean": "bce268fb3bd35cb3eabd6c004f8a1b92fd27a8aae99640d29b7149f3ad5c7d6a",
+  "Counts.lean": "090bff599270e0668411a0233d56838eb357f015c00b49701a1e38612edc0298",
+  "Detect.lean": "aaf32f08451e5c5e2fe823ed8854f9fd5447f74a046eefb3c7d5d0a4ddd6cb7a",
+  "Lower.lean": "f538cff80708a03dbadc8a151838c56c2e9bf4f934d3ed38a072d1cc589aaf27",
+  "MonomialRank.lean": "7387d0fdb2f27c0d040d6e1a91404ed5ea8e4ba52cb9d1d08ffedafe8ff42fb3",
+  "MonomialRank/Field.lean": "982f7e8a3267e75f73392c7056f19eb8477bdb2e3bd9c421e590bf03703817c0",
+  "MonomialRank/LinAlgExtras.lean": "db17ae04299b93a9e3e0b63902fe9975b5ad6dd4588d3232888e7df4d7ec23d0",
+  "MonomialRank/Order6Branch2.lean": "9b0d3ca1b8c95353ea65fc16d7244d9bc72a188563cba04db96035e315b0a66e",
+  "Polynomial.lean": "327eb21d9cda5394a92d5f330abc7d062b234734fed8ad9c88416f5c6f4f3735",
+  "Six.lean": "35fa05497377c0660ba633244223eee691c7e66e16a27a98a333df4e7a3403e8",
+  "Span.lean": "f5c31006a5342535e9fb4804727ac23df52d9095b4429011598215a636b64ebc",
+  "Step.lean": "2294affb2c0204395e96343ca3cabddadb0195d777270e7ae3b7684d6e15e3d9",
+  "Upper.lean": "7367d8c993718577c0ed2a9199795aaa0481ef763b26a21d039920d6aac5c446",
+  "lake-manifest.json": "bba5bf67ce7cd51f8bf4450509066fff4c8f9815518eaf96e2ba2b0956e252d2",
+  "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+ },
+ "edited_comments_only": {
+  "MonomialRank/CubicQ123.lean": {
+   "why": "Comment-only public hygiene (removed pre-publication internal tracking label from module docstring comment).",
+   "sha256_before": "ae1d2864e0f49bd252cbb530b6687bf72be0facff84bf91cdfd5b8f57e425ec6",
+   "sha256_now": "9287c5e3c410f0aefc19708c545c81d6b4ef96dee0285a151b305e1b8031ade1",
+   "sha256_without_comments": "97a0bd51f381365b2a7cde8be6d010a65b3d25ebe50fa0c2f6e7fc827838c9ee",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "d0c1895d6c45642d73a495d854509787a658757d09db278df0988525babf9f43",
+     "now": "Pure-`Init` Lean `4.37.0` algebraic engine for `MonomialRank` (`D_{1,2,3}` rank `12`):",
+     "redacted_reason": "pre-publication internal tracking label removed from module docstring comment"
+    }
+   ]
+  },
+  "MonomialRank/FlatteningPlusTwo.lean": {
+   "why": "Comment-only public hygiene (removed pre-publication internal tracking label from module docstring comment).",
+   "sha256_before": "f6b9f37ed8ceafc0ef44581907b9e387f666e453138dce0b48229f989d22a17e",
+   "sha256_now": "8539e8f5dc4ea7c76aaed4e6ae7b54eb31e6087c2f18e889e7fc41690d3d176a",
+   "sha256_without_comments": "de798718f280dcf7d94a090b8beb36da3d0cc87caec65a05048c9796329e7498",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "b65e3fd98cceaeabe94a6214acd99cf9d5d291571f378ba3164c8beb6a0f1585",
+     "now": "Pure-`Init` Lean `4.37.0` proof for `MonomialRank`:",
+     "redacted_reason": "pre-publication internal tracking label removed from module docstring comment"
+    }
+   ]
+  },
+  "MonomialRank/InfiniteFamilies.lean": {
+   "why": "Comment-only public hygiene (removed pre-publication internal tracking label from module docstring comment).",
+   "sha256_before": "ee256a87c6acc0be5602d43ce410b56dbf823682a47cdf42a7d0ab7a373850db",
+   "sha256_now": "920718398b5fe3bb6522d523fa70e3091788fe27107f67cf27f28a5c7c1c0c7c",
+   "sha256_without_comments": "2f1a33693642159174ce4cd3b8be22363c2eef6b026dcb432603cfd2373e4073",
+   "lines": [
+    {
+     "line": 7,
+     "before_sha256": "b571d4cb9e3c34c5937580bcc31b5991a22f7fbe142fbeec923830dcfff58fda",
+     "now": "Pure-`Init` Lean `4.37.0` proofs for `MonomialRank`:",
+     "redacted_reason": "pre-publication internal tracking label removed from module docstring comment"
+    }
+   ]
+  },
+  "MonomialRank/Order5Exact.lean": {
+   "why": "Comment-only public hygiene (removed pre-publication internal tracking label from module docstring comment).",
+   "sha256_before": "772d81b01c68fa1e7f72571fb112c8265a45557660400c6ee417214555682fa5",
+   "sha256_now": "04bfccee9196da57e2558d2c2a374419520c3e88096d7f245ff9e59456e02a02",
+   "sha256_without_comments": "d4298369f398798fa57af00ab4adad02d70f89a7593afc5cf2c0b2b4f6c9e621",
+   "lines": [
+    {
+     "line": 7,
+     "before_sha256": "b571d4cb9e3c34c5937580bcc31b5991a22f7fbe142fbeec923830dcfff58fda",
+     "now": "Pure-`Init` Lean `4.37.0` proofs for `MonomialRank`:",
+     "redacted_reason": "pre-publication internal tracking label removed from module docstring comment"
+    }
+   ]
+  },
+  "MonomialRank/Order6Branch1.lean": {
+   "why": "Comment-only public hygiene (removed pre-publication internal tracking label from module docstring comment).",
+   "sha256_before": "4f03414fcf0194f68f56f6a8176c4960eda20b68845586b99d02507736b64ec8",
+   "sha256_now": "77d62b25e0f68ef82a3fc6f4a048bf03915da548ca27550e9d2636c941d6c1a9",
+   "sha256_without_comments": "2e9c30f63fe1c4e51b76f79376c32ed68602383ff32bc2194e9b1d0c47852589",
+   "lines": [
+    {
+     "line": 7,
+     "before_sha256": "4dc7b9f04b4ed4ccb4910b0fe8a4fc0eecf7f21c00548bdcc0e2a8a919974506",
+     "now": "Pure-`Init` Lean `4.37.0` proof resolving Comon's conjecture for `D_{1, 2, 3}`",
+     "redacted_reason": "pre-publication internal tracking label removed from module docstring comment"
+    }
+   ]
+  },
+  "MonomialRank/Order6Exact.lean": {
+   "why": "Comment-only public hygiene (removed pre-publication internal tracking label from module docstring comment).",
+   "sha256_before": "eede1f95ccbea51f31d4088ffa93fd9c767ffc07f828db14e74c3fe94a39364f",
+   "sha256_now": "41c440dc3a72687ebc8507b8c7ad7abd8ab61797238261841de13a59658cfb78",
+   "sha256_without_comments": "c04db10d3d9083b6838423fcf982f778e63dce6fe2147418cc635c615301ae8e",
+   "lines": [
+    {
+     "line": 7,
+     "before_sha256": "8c52dfa1e5ab62ed00a5c894e8c0a1f94f45d206efc410b3967a4422828416f4",
+     "now": "Pure-`Init` Lean `4.37.0` proof resolving Comon's conjecture for the first",
+     "redacted_reason": "pre-publication internal tracking label removed from module docstring comment"
+    }
+   ]
+  },
+  "MonomialRank/SliceRanks.lean": {
+   "why": "Comment-only public hygiene (removed pre-publication internal tracking label from module docstring comment).",
+   "sha256_before": "348e5492795f5f4caca94ebc603217d05571f0bdb4813061ae2d751c6d3b0a60",
+   "sha256_now": "1d39632821dc243969f9e509ff3c94b12db0326a9196d4e42860c26f0edf15c2",
+   "sha256_without_comments": "c51796913079e07600164db304c5bd0cf481d42bc289aa207b920515cd79b6ed",
+   "lines": [
+    {
+     "line": 7,
+     "before_sha256": "923a5b360c740d55da072bd9e6971ac73e6d8db47bd421e73967c14d7303c8ee",
+     "now": "Pure-`Init` Lean `4.37.0` slice rank lower bounds for `MonomialRank`, proved via `even_flattening_plus_two`",
+     "redacted_reason": "pre-publication internal tracking label removed from module docstring comment"
+    }
+   ]
+  },
+  "MonomialRank/Tensor.lean": {
+   "why": "Comment-only public hygiene (removed pre-publication internal tracking label from module docstring comment).",
+   "sha256_before": "8232176aa3aa9c26dd769b8623f6ba53709599c15af4aba240233311f8f9613d",
+   "sha256_now": "9a79170b12a4b89f2be92bc44b954417f4b8aab8c54835106604a22a6de3823e",
+   "sha256_without_comments": "ee3a99dffd506dced112f5b6e356de50e0ac0198c05f01f3f272ca86217d4187",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "589e456f997c14a0b81f3fc06c1f2fd83354606deded8856677316ff15fa821c",
+     "now": "Pure-`Init` Lean `4.37.0` foundation for `MonomialRank`:",
+     "redacted_reason": "pre-publication internal tracking label removed from module docstring comment"
+    }
+   ]
+  },
+  "MonomialRank/UpperAndUnmixed.lean": {
+   "why": "Comment-only public hygiene (removed pre-publication internal tracking label from module docstring comment).",
+   "sha256_before": "fe6ebb900fa1481d57f7c2c8e3fd389e7c346242389e17f32a2fc073c3874bad",
+   "sha256_now": "dd6141c911cada1c4874092926bed023d13238aaca55cf0ab99f64af78229135",
+   "sha256_without_comments": "5bf743cd5c12b28b2145e188780f5de100d794508e878fabe37c44f7f5a9572e",
+   "lines": [
+    {
+     "line": 6,
+     "before_sha256": "b571d4cb9e3c34c5937580bcc31b5991a22f7fbe142fbeec923830dcfff58fda",
+     "now": "Pure-`Init` Lean `4.37.0` proofs for `MonomialRank`:",
+     "redacted_reason": "pre-publication internal tracking label removed from module docstring comment"
+    }
+   ]
+  },
+  "MonomialRank/Witnesses.lean": {
+   "why": "Comment-only public hygiene (removed pre-publication internal tracking label from module docstring comment).",
+   "sha256_before": "92a347837baab690d174c1529c7724c54b2a51b13d85a9afb3f05fc7fab21148",
+   "sha256_now": "a1ecfcababc12388889afe632bbd4873937f7e7a8b166f93576a933dce191275",
+   "sha256_without_comments": "46f1ec3fd787c4e72dbfcc1c1eea3ef74f57c8b82b16beba65a04f5bae3ad742",
+   "lines": [
+    {
+     "line": 7,
+     "before_sha256": "3a9b1e55c4117122014e4fd2ca08de4cf7afba2ea3dbe1ab4082647569ad1f7d",
+     "now": "Pure-`Init` Lean `4.37.0` witness & summary module for `MonomialRank`:",
+     "redacted_reason": "pre-publication internal tracking label removed from module docstring comment"
+    }
+   ]
+  }
+ },
+ "edited_warning_fixes_tactic_only": {
+  "Drop.lean": {
+   "why": "Minimal tactic-body warning cleanup achieving 0 compiler warnings under lake --wfail build; 0 theorem statements or types altered.",
+   "sha256_before": "f4c111ede56e963ffa9d7a9b9d0ea9f999027d7685009df327453ffa1ab14a47",
+   "sha256_now": "b5dc029dae89c5600523fc387c20d9c7f18aa94eeb74e8cc818be28b0d966a85",
+   "declaration_headers_sha256_before_and_after": "4b0a800bc36ab526b80595d118aff88efe781c044e8c53ae77d1da3d216df659",
+   "lines": [
+    {
+     "line": 24,
+     "before": "  unfold monomialTensor;simp only [e];split <;> simp_all only [\u2193reduceIte]",
+     "now": "  unfold monomialTensor;simp only [e];split <;> simp_all only",
+     "reason": "Eliminated 1 unused simp argument (`\u2193reduceIte`) inside tactic proof of `Mix.agree`; zero theorem statement or type change."
+    },
+    {
+     "line": 101,
+     "before": "        unfold monomialTensor;simp only [countVal_appendFin,E,Nat.add_left_cancel_iff];split <;> simp_all only [\u2193reduceIte]",
+     "now": "        unfold monomialTensor;simp only [countVal_appendFin,E,Nat.add_left_cancel_iff];split <;> simp_all only",
+     "reason": "Eliminated 1 unused simp argument (`\u2193reduceIte`) inside tactic proof of `Mix.cut`; zero theorem statement or type change."
+    }
+   ]
+  },
+  "Numbers.lean": {
+   "why": "Minimal tactic-body warning cleanup achieving 0 compiler warnings under lake --wfail build; 0 theorem statements or types altered.",
+   "sha256_before": "384a9a60b77bc3ab8385fa1fb4631651fc38397a8b0aae27874fa9d62389f8c2",
+   "sha256_now": "ef692d37fe158567b9b57f1b5434ae2fc9f618dd87d249b73cefc703666efc25",
+   "declaration_headers_sha256_before_and_after": "05be157143a30c06ea5f4234b5e12e3c2d134e1b052ac38d8d94c59252e7393f",
+   "lines": [
+    {
+     "line": 66,
+     "before": "    unfold tensorRank;rw [dif_pos h];exact Classical.choose_spec (minimal _ h)",
+     "now": "    unfold tensorRank;rw [dite_eq_left h];exact Classical.choose_spec (minimal _ h)",
+     "reason": "Replaced deprecated `dif_pos` with `dite_eq_left` inside tactic proof of `Mix.rank_spec`; zero theorem statement or type change."
+    }
+   ]
+  },
+  "Words.lean": {
+   "why": "Minimal tactic-body warning cleanup achieving 0 compiler warnings under lake --wfail build; 0 theorem statements or types altered.",
+   "sha256_before": "96fedd5821525ddb870c9e19f0d45b7cd5b5316922fe5aad572ae51d47d1cc80",
+   "sha256_now": "d669e05aea799f694359e9db2a6c0eaef1b41b071477af982388c80ae9bddb2b",
+   "declaration_headers_sha256_before_and_after": "75bfe8ea3a439b9c6e8aab3bc7bc07853147a2ec82db4d73669595d59a9d4ae1",
+   "lines": [
+    {
+     "line": 89,
+     "before": "    simp only [headV,tailV,Field.mul_assoc]",
+     "now": "    simp only [Field.mul_assoc]",
+     "reason": "Eliminated 2 unused simp arguments (`headV`, `tailV`) inside tactic proof of `Mix.slice`; zero theorem statement or type change."
+    }
+   ]
+  }
+ },
+ "expanded_audit": {
+  "Audit.lean": {
+   "why": "Expanded Audit.lean from 353 inherited #print axioms to cover all 427/427 public theorems (353 MonomialRank + 26 Split/Cases + 48 Mix); declares 0 theorems or definitions.",
+   "sha256_before": "0f5a0ab5ea41d6a48468a2bb3ec668ef8ec35ef91264661b669fd67a789ec732",
+   "sha256_now": "4fb3e5f4132f520d2241b1459c0387e5c0e2171005bcf4766752c4365777533e",
+   "axioms_before": 353,
+   "axioms_now": 427
+  }
+ },
+ "added_files": {
+  "lakefile.toml": {
+   "sha256_now": "234bf13ec053910757a15af0959fda478d960cb578dfd3885273746c00991a39",
+   "why": "Added minimal zero-dependency pure-Init lakefile.toml (packages = []) so external users can run lake --wfail build and lake env leanchecker --fresh All directly."
+  }
+ }
+}

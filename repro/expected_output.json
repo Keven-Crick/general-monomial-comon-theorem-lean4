@@ -1,0 +1,464 @@
+{
+ "about": "Deterministic exact-integer targets for all Python algebraic, finite-field, box-weight cascade, cactus-gap, and characteristic-boundary cross-checks in verify_all.py.",
+ "theorem_split": {
+  "new_general_mix_theorems": 48,
+  "new_general_mix_lines": 964,
+  "order6_split_cases_theorems": 26,
+  "order6_split_cases_lines": 393,
+  "inherited_monomial_rank_theorems": 353,
+  "inherited_monomial_rank_lines": 10579,
+  "total_public_theorems": 427,
+  "total_private_theorems": 44,
+  "total_public_definitions": 182,
+  "anonymous_instances": 12,
+  "total_private_definitions": 17,
+  "total_named_declarations": 670
+ },
+ "mixed_rank_vs_cactus_table": {
+  "1,2,3": {
+   "order_d": 6,
+   "box_P": 24,
+   "exact_rank_B": 12,
+   "cactus_rank_C": 6,
+   "gap_B_minus_C": 6,
+   "ratio_B_over_C_milli": 2000,
+   "multinomial_M": 60
+  },
+  "2,2,3": {
+   "order_d": 7,
+   "box_P": 36,
+   "exact_rank_B": 12,
+   "cactus_rank_C": 9,
+   "gap_B_minus_C": 3,
+   "ratio_B_over_C_milli": 1333,
+   "multinomial_M": 210
+  },
+  "2,3,5": {
+   "order_d": 10,
+   "box_P": 72,
+   "exact_rank_B": 24,
+   "cactus_rank_C": 12,
+   "gap_B_minus_C": 12,
+   "ratio_B_over_C_milli": 2000,
+   "multinomial_M": 2520
+  },
+  "1,1,2,2": {
+   "order_d": 6,
+   "box_P": 36,
+   "exact_rank_B": 18,
+   "cactus_rank_C": 12,
+   "gap_B_minus_C": 6,
+   "ratio_B_over_C_milli": 1500,
+   "multinomial_M": 180
+  },
+  "1,1,1,1,2": {
+   "order_d": 6,
+   "box_P": 48,
+   "exact_rank_B": 24,
+   "cactus_rank_C": 16,
+   "gap_B_minus_C": 8,
+   "ratio_B_over_C_milli": 1500,
+   "multinomial_M": 360
+  },
+  "1,2,2,3": {
+   "order_d": 8,
+   "box_P": 72,
+   "exact_rank_B": 36,
+   "cactus_rank_C": 18,
+   "gap_B_minus_C": 18,
+   "ratio_B_over_C_milli": 2000,
+   "multinomial_M": 1680
+  },
+  "2,2,2,3": {
+   "order_d": 9,
+   "box_P": 108,
+   "exact_rank_B": 36,
+   "cactus_rank_C": 27,
+   "gap_B_minus_C": 9,
+   "ratio_B_over_C_milli": 1333,
+   "multinomial_M": 7560
+  }
+ },
+ "section5_grid_series": {
+  "1": {
+   "prime": 2,
+   "N_k_series": [
+    1,
+    1
+   ],
+   "full_rank_B": 1,
+   "multinomial_M": 1,
+   "diagonal_mod_p": 1
+  },
+  "1,2": {
+   "prime": 7,
+   "N_k_series": [
+    1,
+    2,
+    3,
+    3
+   ],
+   "full_rank_B": 3,
+   "multinomial_M": 3,
+   "diagonal_mod_p": 3
+  },
+  "1,1": {
+   "prime": 3,
+   "N_k_series": [
+    1,
+    2,
+    2
+   ],
+   "full_rank_B": 2,
+   "multinomial_M": 2,
+   "diagonal_mod_p": 2
+  },
+  "1,2,3": {
+   "prime": 13,
+   "N_k_series": [
+    1,
+    3,
+    6,
+    9,
+    11,
+    12,
+    12
+   ],
+   "full_rank_B": 12,
+   "multinomial_M": 60,
+   "diagonal_mod_p": 8
+  },
+  "2,2,3": {
+   "prime": 13,
+   "N_k_series": [
+    1,
+    3,
+    6,
+    9,
+    11,
+    12,
+    12,
+    12
+   ],
+   "full_rank_B": 12,
+   "multinomial_M": 210,
+   "diagonal_mod_p": 2
+  },
+  "2,3,5": {
+   "prime": 13,
+   "N_k_series": [
+    1,
+    3,
+    6,
+    10,
+    14,
+    18,
+    21,
+    23,
+    24,
+    24,
+    24
+   ],
+   "full_rank_B": 24,
+   "multinomial_M": 2520,
+   "diagonal_mod_p": 11
+  },
+  "1,1,2,2": {
+   "prime": 7,
+   "N_k_series": [
+    1,
+    4,
+    9,
+    14,
+    17,
+    18,
+    18
+   ],
+   "full_rank_B": 18,
+   "multinomial_M": 180,
+   "diagonal_mod_p": 5
+  },
+  "1,2,2,3": {
+   "prime": 13,
+   "N_k_series": [
+    1,
+    4,
+    10,
+    18,
+    26,
+    32,
+    35,
+    36,
+    36
+   ],
+   "full_rank_B": 36,
+   "multinomial_M": 1680,
+   "diagonal_mod_p": 3
+  },
+  "2,2,2,3": {
+   "prime": 13,
+   "N_k_series": [
+    1,
+    4,
+    10,
+    18,
+    26,
+    32,
+    35,
+    36,
+    36,
+    36
+   ],
+   "full_rank_B": 36,
+   "multinomial_M": 7560,
+   "diagonal_mod_p": 7
+  },
+  "1,1,1,1,2": {
+   "prime": 7,
+   "N_k_series": [
+    1,
+    5,
+    12,
+    19,
+    23,
+    24,
+    24
+   ],
+   "full_rank_B": 24,
+   "multinomial_M": 360,
+   "diagonal_mod_p": 3
+  },
+  "1,3": {
+   "prime": 5,
+   "N_k_series": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "full_rank_B": 4,
+   "multinomial_M": 4,
+   "diagonal_mod_p": 4
+  },
+  "3,3": {
+   "prime": 5,
+   "N_k_series": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    4,
+    4
+   ],
+   "full_rank_B": 4,
+   "multinomial_M": 20,
+   "diagonal_mod_p": 0
+  },
+  "2,2,2": {
+   "prime": 7,
+   "N_k_series": [
+    1,
+    3,
+    6,
+    8,
+    9,
+    9,
+    9
+   ],
+   "full_rank_B": 9,
+   "multinomial_M": 90,
+   "diagonal_mod_p": 6
+  },
+  "1,1,1,1,1,1": {
+   "prime": 3,
+   "N_k_series": [
+    1,
+    6,
+    16,
+    26,
+    31,
+    32,
+    32
+   ],
+   "full_rank_B": 32,
+   "multinomial_M": 720,
+   "diagonal_mod_p": 0
+  }
+ },
+ "gf2_exact_landscape": {
+  "1,1": {
+   "B": 2,
+   "R_F2": 2,
+   "R_sym_F2": 3,
+   "sym_exists": true
+  },
+  "1,2": {
+   "B": 3,
+   "R_F2": 3,
+   "R_sym_F2": null,
+   "sym_exists": false
+  },
+  "1,3": {
+   "B": 4,
+   "R_F2": 4,
+   "R_sym_F2": null,
+   "sym_exists": false
+  },
+  "2,2": {
+   "B": 3,
+   "R_F2": 5,
+   "R_sym_F2": null,
+   "sym_exists": false
+  },
+  "1,1,1": {
+   "B": 4,
+   "R_F2": 5,
+   "R_sym_F2": 7,
+   "sym_exists": true
+  }
+ },
+ "gf2_d22_mitm": {
+  "target_bitmask": 5736,
+  "distinct_projective_pure_tensors": 81,
+  "sums_le_two_count": 2350,
+  "exact_rank_F2": 5,
+  "witness_factors": [
+   [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  ]
+ },
+ "gf3_d33_poly_vs_tensor_separation": {
+  "tuple": [
+   3,
+   3
+  ],
+  "prime": 3,
+  "multinomial_M": 20,
+  "M_mod_3": 2,
+  "char_divides_M": false,
+  "poly_waring_rank_ub_F3": 3,
+  "poly_waring_rank_exact_F3": 2,
+  "poly_identity_coeffs": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "flattening_3_3_anti_identity_dim": 4,
+  "tensor_rank_lb_F3": 4,
+  "sym_tensor_rank_lb_F3": 4
+ },
+ "gf5_zero_sum_and_roots_witnesses": {
+  "D1122_exact_rank": 18,
+  "D11112_exact_rank": 24,
+  "D33_exact_rank": 4,
+  "D33_diagonal_mod_5": 0,
+  "has_cube_roots_in_GF5": false,
+  "has_fourth_roots_in_GF5": true
+ },
+ "residue_sum_identities_checked": 6434,
+ "clean_suffix_recount": {
+  "total_saturated": 356,
+  "first_coord_only": 66,
+  "genuinely_clean": 349,
+  "uniform_cap_remainder": 7
+ },
+ "non_minimal_coordinate_bounds_123": {
+  "head_1_bound": 12,
+  "head_2_bound": 8,
+  "head_3_bound": 6
+ }
+}

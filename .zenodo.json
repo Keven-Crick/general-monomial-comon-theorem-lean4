@@ -1,0 +1,24 @@
+{
+  "title": "Exact Tensor Rank and Comon's Equality for General Mixed-Multiplicity Monomials: Arbitrary-Field Lower Bounds and Complex Equality in Pure-Init Lean 4",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. For monomial word-content tensors, we prove an ordinary rank lower bound over every field and matching weighted symmetric rank under a roots-of-unity hypothesis. This gives Comon’s equality for complex monomials. Includes the manuscript, pure-Init Lean 4.37.0 proofs and offline verification scripts. Version DOI: 10.5281/zenodo.25774612. Concept DOI: 10.5281/zenodo.25774611.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "tensor rank",
+    "symmetric rank",
+    "monomials",
+    "Comon’s conjecture",
+    "Waring rank",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0"
+}

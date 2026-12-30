@@ -1,0 +1,1065 @@
+% Copyright (c) 2026 Keven Crick. SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures{encoding = *, family = tt*}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{tikz}
+\DeclareMathSizes{5.2}{4.95}{3.9}{3.5}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.62}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Keven Crick},pdftitle={Exact Tensor Rank and Comon's Equality for General Mixed-Multiplicity Monomials: Arbitrary-Field Lower Bounds and Complex Equality in Pure-Init Lean 4},pdfsubject={Tensor rank, simultaneous covers and formal verification in Lean 4}}
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{doi:\,\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\sy}{\mathrm{sym}}
+\newcommand{\wt}[1]{\lvert #1\rvert}
+\newcommand{\hist}{\operatorname{hist}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lean}[1]{\textnormal{\small\ttfamily\detokenize{#1}}}
+\newcommand{\boxset}{\mathcal B}
+\newcommand{\act}{\mathcal A}
+\newcommand{\cat}{\mathbin{\Vert}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\bibsep}{4pt plus 1pt}
+\raggedbottom
+\title{Exact Tensor Rank and Comon's Equality for\\
+General Mixed-Multiplicity Monomials:\\
+Arbitrary-Field Lower Bounds and Complex\\Equality in Pure-Init Lean 4}
+
+\author{Keven Crick\\[-1pt]\small Independent Researcher\\
+\small\href{mailto:kevencrick@icloud.com}{\texttt{kevencrick@icloud.com}}\quad
+\href{https://orcid.org/0009-0005-1705-5205}{ORCID 0009-0005-1705-5205}}
+\date{\small 30 December 2026\qquad v1.0.0\qquad Apache-2.0\\[3pt]\footnotesize Version DOI: \href{https://doi.org/10.5281/zenodo.25774612}{10.5281/zenodo.25774612}\quad Concept DOI: \href{https://doi.org/10.5281/zenodo.25774611}{10.5281/zenodo.25774611}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a nonnegative tuple $A=(a,b_1,\ldots,b_n)$ with $a>0$, the tensor indicating words of content $A$ has rank at least $\prod_i(b_i+1)$ over any field. If $a\le b_i$ and $X^{b_i+1}-1$ splits with distinct roots for every $i$, ordinary and weighted symmetric rank both attain the bound. This proves Comon's equality for complex monomials; equality can fail over small fields. We cut products after $a+1$ slots and preserve two spans during elimination. A transposition forces a trivial intersection and yields an additive rank recurrence. Pure-\texttt{Init} Lean~4 checks the recurrence, lower bound and conditional full-order equality. The complex specialization and intermediate cover upper bound are written proofs. Warning-free \texttt{x86\_64} and \texttt{aarch64} replays agreed bit for bit on the result digest. Rust \texttt{nanoda} independently checked 4,166 declarations on \texttt{x86\_64}.
+\end{abstract}
+
+\section{Introduction}
+Can a symmetric tensor be written more economically by allowing different vectors in its different slots? Comon's question \citep{ComonGolubLimMourrain2008} asks whether this freedom changes rank. It can, even over $\C$. Here we show that it does not for the symmetric tensors associated to monomials over $\C$. For example, the symmetric tensor of $x y^2 z^3$ has a decomposition into twelve powers. Even if all six vectors in each summand may be chosen independently, eleven summands cannot suffice.
+
+\subsection{Statement and interpretation}
+Throughout, $F$ is a commutative field. Use the alphabet $I=\{0,\ldots,n\}$, with standard vectors $e_i\in F^{n+1}$. Write $\hist(w)_i$ for the number of occurrences of $i$ in a word $w$. For $A\in\N^{n+1}$ put $d=\wt A=\sum_i A_i$ and define
+\begin{equation}\label{eq:D}
+ D_A=\sum_{\substack{w\in I^d\\\hist(w)=A}}
+        e_{w_1}\otimes\cdots\otimes e_{w_d}.
+\end{equation}
+Here $0\in\N$. There is no factorial normalization. Denote by $R_F$ the minimum number of unrestricted products in a decomposition and by $R_F^\sy$ the minimum number of terms $c\,v^{\otimes d}$, with $c\in F$. The latter minimum is $\infty$ if no such sum exists.
+
+\begin{theorem}[General Mixed-Multiplicity Monomial Comon Theorem]\label{thm:main}
+Let $A=(a,b_1,\ldots,b_n)$, with $a>0$ and $b_i\ge0$. Over every field,
+\begin{equation}\label{eq:lower}
+ R_F(D_A)\ \ge\ B,\qquad B:=\prod_{i=1}^n(b_i+1).
+\end{equation}
+If, in addition, $a\le b_i$ for each $i$ and each polynomial $X^{b_i+1}-1$ has $b_i+1$ distinct roots in $F$, then
+\begin{equation}\label{eq:equal}
+ R_F(D_A)=R_F^\sy(D_A)=B.
+\end{equation}
+For $n=0$ the conditions on the tail are vacuous and $B=1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:complex}
+Over an algebraically closed field of characteristic zero, let $1\le a_1\le\cdots\le a_m$ and $m\ge1$. The monomial $x_1^{a_1}\cdots x_m^{a_m}$, identified with its symmetric tensor, has unrestricted tensor rank and Waring rank both equal to $\prod_{i=2}^m(a_i+1)$.
+\end{corollary}
+
+The lower bound is the issue: a lower bound for decompositions into powers goes in the wrong direction to prove~\eqref{eq:lower}. Sections~\ref{sec:cover}--\ref{sec:lower} establish~\eqref{eq:lower}. Section~\ref{sec:upper} supplies the power decomposition and the characteristic-zero identification, completing both proofs. Section~\ref{sec:grid} proves a stronger statement about covers. Section~\ref{sec:fields} treats small fields, and Section~\ref{sec:lean} specifies what the formal proof establishes.
+
+\subsection{Complex rank and cactus rank in context}
+For a positive tuple sorted as in Corollary~\ref{cor:complex}, put
+\[
+ P=\prod_{j=1}^m(a_j+1),\qquad B=\frac{P}{a_1+1},\qquad C=\frac{P}{a_m+1}.
+\]
+The distinction between $B$ and $C$ is essential. In the complex case the known symmetric rank is $B$ and the Segre cactus rank is $C$. Cactus rank allows a zero-dimensional scheme of a given length in place of that many points of the rank-one variety. Thus a cactus lower bound also bounds ordinary rank, but need not determine it. For $(1,2,3)$, $P=24$, $B=12$ and $C=24/4=6$. Even knowing that $R>C$ leaves every integer from $7$ to $11$ below $B$ to exclude.
+
+Han, Ju, Kim, Kim and Sim \citep[Theorems 1.1(ii), 4.3 and Remark 4.4]{HanJuKimKimSim2026} give the mixed cactus formula and explicitly leave the determination of ordinary monomial rank open in \texttt{arXiv:2612.34894v1}. Liu's \texttt{hexagon:2611.01113v1} \citep[Lemma 2.1 and Theorems 3.1, 4.1, 5.1]{Liu2026Permanent} provides the closest truncation argument. Its uniform case gives the product lower bound and, with the requisite roots, equality. The mixed case in that work concerns Segre cactus rank and strict separation from it. The obstruction to applying the uniform proof at our short cut can be seen without geometry: if some $b_i\ge a+1$, the pure word $i^{a+1}$ is itself an allowed prefix indicator. We cannot exclude every pure tensor from the allowed prefix space. Instead we exclude a combination of selected \emph{whole products} by controlling their tails.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Literature and context. The product sought here is an ordinary rank lower bound for arbitrary multiplicities. The other notions in the table impose different restrictions or allow different limits.}\label{tab:lit}
+\begin{tabular}{@{}L{.32\linewidth}L{.645\linewidth}@{}}
+\toprule
+Source and locator & Scope of the comparison\\\midrule
+Comon et al.\ \citep{ComonGolubLimMourrain2008}; Landsberg--Teitler \citep{LandsbergTeitler2010} & Symmetric tensor rank, and the distinction between exact decompositions and border rank.\\[3pt]
+Carlini--Catalisano--Geramita \citep[Cor.\ 3.3, 3.8]{CarliniCatalisanoGeramita2012}; Buczy\'nska et al.\ \citep[Thms.\ 1, 2, 4]{BuczynskaBuczynskiTeitler2013} & Complex Waring value $B$, power formulas and the structure of minimal Waring decompositions. They address powers, not an arbitrary list of products.\\[3pt]
+Ranestad--Schreyer \citep[Cor.\ 2]{RanestadSchreyer2011}; Han et al.\ \citep[Rem.\ 4.4]{HanJuKimKimSim2026} & Symmetric and Segre cactus value $C$; equal multiplicities give $C=B$. Han et al.\ also treat permanents and elementary symmetric polynomials.\\[3pt]
+Liu \citep[Thms.\ 3.1, 4.1, 5.1]{Liu2026Permanent} & Uniform truncations, rigidity of equality for uniform caps, and the unequal-cap cactus calculation. Section~\ref{sec:grid} uses unequal grid moduli.\\[3pt]
+Chen et al.\ \citep[Thm.\ 3(a)]{ChenChitambarDuanJiWinter2010}; Zhang--Huang--Qi \citep[Cor.\ 3.12; Thms.\ 3.8, 4.2]{ZhangHuangQi2016} & Binary complex Dicke tensors; binary symmetric tensors over $\mathbb R,\C$ and low rank relative to order. The general product may far exceed the order.\\[3pt]
+Gesmundo--Oneto--Ventura \citep[Thm.\ 3.8]{GesmundoOnetoVentura2019} & Partial symmetry with a block of size $d-k$ where $k\le\min a_i$; this does not generally allow all singleton blocks. Their Thm.\ 3.12 concerns cactus rank; see also \citep[fn.\ 1]{HanJuKimKimSim2026}.\\[3pt]
+Boij et al.\ \citep[Prop.\ 4.4]{BoijCarliniGeramita2011}; Carlini et al.\ \citep[Thm.\ 3.5]{CarliniKummerOnetoVentura2017} & For binary monomials with both exponents positive, real Waring rank is the degree. In at least two essential variables, the real and complex values agree exactly for minimum exponent one.\\[3pt]
+Liu \citep{Liu2026BorderWaring} & The border Waring rank of powers of a square-free monomial (\texttt{hexagon:2611.01115v1}) concerns limits of power decompositions, not exact rank.\\[3pt]
+Shitov \citep{Shitov2018Comon}, Draisma \citep{Draisma2024Erratum}, Wang--Seigal \citep{WangSeigal2023RealComon}, Lovitz \citep[Thm.\ 1.1]{Lovitz2026Comon} & Counterexamples outside this family. Read the 2018 claim with the 2024 erratum. Lovitz gives a rational cubic with ranks $55<56$ over $\Q,\mathbb R,\C$.\\[3pt]
+de Moura--Ullrich \citep{deMouraUllrich2021Lean4} & Lean 4, the proof system used below. No external algebra library is needed.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The negative answer to the general question does not rest here on the original argument of Shitov: Draisma's erratum \citep{Draisma2024Erratum} is \texttt{10.1137/23M1623781}. Compare the real examples of Wang and Seigal and the $27\times27\times27$ example of Lovitz in \texttt{arXiv:2609.28292v1}. We draw no conclusion for general symmetric tensors or border rank.
+
+For square-free monomials the sign grid reduces to the permanent formula of Glynn \citep{Glynn2010Permanent} in characteristic different from two. See also the order-five permanent \citep{HanSong2026Perm5} and even-degree elementary symmetric forms \citep{Josefsson2026ElemSym}. The latter allow many contents at once. Friedland \citep{Friedland2016Symmetric} studies symmetric rank under other rank hypotheses. Table~\ref{tab:lit} records the comparisons; none of these rank formulas is needed in the proof.
+
+\paragraph{Contribution and search scope (2026-12-30 UTC).}
+\textbf{Original Discovery} refers to the two-span argument for the general mixed lower bound and its consequence for equality. \textbf{Formalization} refers to the field-parametric Lean proof. \textbf{Independent Verification} refers to proof reconstruction, kernel replay and a second typechecker. A bounded, non-exhaustive search through 2026-12-30 UTC covered arXiv, Hexagon Math, Crossref, DataCite, Zenodo, zbMATH and public GitHub repositories. It found substantial overlap in particular cases, but did not locate the unrestricted mixed product lower bound. Paywalled sources and unindexed preprints were not systematically covered. We make no claim of global priority.
+
+\section{Words, simultaneous covers and the two spans}\label{sec:cover}
+\subsection{The quantity that survives slicing}
+Identify $(F^{n+1})^{\otimes k}$ with functions $I^k\to F$ by sending a basis product to the point mass at its word. A product is the function
+\[
+ Q(w)=\prod_{s=1}^{k} v_s(w_s),\qquad v_s\colon I\longrightarrow F.
+\]
+No relation among the $v_s$ is imposed. Write $D_c(w)=[\hist(w)=c]$, where the brackets take values $0,1\in F$. A histogram $c$ is \emph{valid at degree $k$} when $\wt c=k$ and $c\le A$ coordinatewise. Keep $A$ fixed and set
+\[
+ H_k=\spn_F\{D_c:c\le A,\ \wt c=k\},\qquad h_k=\dim_F H_k.
+\]
+Every such $c$ occurs: concatenate $c_i$ copies of $i$ for each $i$. At a word of histogram $c$, a linear combination of the distinct indicators evaluates to its coefficient at $c$. This proves independence over every field. Choosing one exponent from each factor now gives
+\begin{equation}\label{eq:h}
+ h_k=\#\{c\le A:\wt c=k\}=[t^k]\prod_{i=0}^n(1+t+\cdots+t^{A_i})
+\end{equation}
+as an integer identity.
+
+A \emph{cover} is a list of products whose span contains $H_k$. The coefficients can depend on the requested indicator; the list cannot. Let $r_k$ be the minimum length. Products need not belong to $H_k$. The coordinate products cover the whole ambient space, so a minimum exists. Since $r$ vectors span a space of dimension at most $r$, $r_k\ge h_k$. In degree zero the empty word is the only word and the empty product is $1$; hence $r_0=h_0=1$.
+
+\begin{lemma}\label{lem:top}
+If $d>0$, then $r_d=R_F(D_A)\le R_F^\sy(D_A)$.
+\end{lemma}
+\begin{proof}
+A histogram $c\le A$ of total $d$ satisfies $\sum_i(A_i-c_i)=0$, so every difference is zero. Thus $H_d=F D_A$. A decomposition covers this line. Conversely, express $D_A$ as a linear combination of a cover, multiplying the vector in slot one of each product by its coefficient. This gives an ordinary decomposition of no greater length. The same absorption applied to weighted powers proves the inequality, also when there is no such decomposition.
+\end{proof}
+
+\subsection{Marking a letter}
+Choose $x\in I$ with $A_x=a>0$, and label it $0$ when convenient. Set $L=a+1$. Take $K=L+k\le d$ with $k\ge0$ and a cover $Q_1,\ldots,Q_r$ at degree $K$. At the cut after $L$ slots, write
+\[
+ Q_j(p\cat z)=P_j(p)T_j(z),\quad
+ P_j(p)=\prod_{s=1}^{L}v_{js}(p_s),\quad
+ T_j(z)=\prod_{s=1}^{k}v_{j,L+s}(z_s).
+\]
+Here $p\cat z$ denotes concatenation. A prefix is \emph{marked} if it contains $x$. Define
+\begin{align*}
+ \act&=\{j:P_j(p)\ne0\text{ for some marked }p\},\\
+ U&=\spn\{T_j:1\le j\le r\},\qquad V=\spn\{T_j:j\in\act\}\subseteq U .
+\end{align*}
+Call the indices in $\act$ active. Activity is a property of the entire prefix product, not of the value of a single factor at $x$. A valid suffix histogram $c$ is \emph{unsaturated} if $c_x<a$.
+
+\begin{lemma}[Prefix extension and slicing]\label{lem:slice}
+Every valid suffix indicator of degree $k$ lies in $U$. Every unsaturated one lies in $V$.
+\end{lemma}
+\begin{proof}
+The residual capacities $A-c$ are nonnegative and sum to $d-k\ge L$. A word of length $L$ fitting these capacities can be formed by taking any $L$ letters from their multiset. If $c_x<a$, reserve one $x$ in the first position and take $L-1$ further letters; the residual total after reserving it is at least $L-1$. For the resulting $p$ put $u=\hist(p)$. Then $c+u$ is valid at degree $K$, so for some $\gamma_j$,
+\[
+ D_c(z)=D_{c+u}(p\cat z)=\sum_{j=1}^r \gamma_j P_j(p)T_j(z).
+\]
+The first equality cancels $u$ coordinatewise in the natural numbers, not in $F$. The second gives membership in $U$. In the reserved case a nonzero coefficient $\gamma_jP_j(p)$ witnesses activity, which proves membership in $V$.
+\end{proof}
+
+\begin{example}\label{ex:sat}
+For $A=(1,2)$ write $x,y$ for the letters and use juxtaposition for basis words. The coordinate cover of $D_{1,2}$ splits as
+\[
+ xy\mid y\ +\ yx\mid y\ +\ yy\mid x.
+\]
+The active tails span only $F e_y$. The suffix $x$ saturates its cap; its indicator is in $U$ but not in $V$. This is why the stronger assertion $H_k\subseteq V$ would invalidate the argument.
+\end{example}
+
+Figure~\ref{fig:twospan-architecture} uses $k$ for total degree $K$ and file labels (\texttt{Words.slice} means \lean{Mix.slice} in \texttt{Words.lean}). In panel~(b) the weighted divided difference vanishes, not the root power: over $\F_5$ with $b_i=1$, $m_i=2$, the roots $1,4$ both square to one, but their weights sum to $2+3=0$.
+% Requires in preamble: \usepackage{tikz,amsmath,amssymb}, \usetikzlibrary{arrows.meta}
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[
+  line join=round,
+  font=\sffamily\fontsize{6.6}{8.0}\selectfont,
+  sm/.style={inner sep=0pt, font=\sffamily\fontsize{5.9}{7.1}\selectfont},
+  ti/.style={inner sep=0pt, font=\sffamily\fontsize{5.2}{6.3}\selectfont},
+  pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{7.1}{8.5}\selectfont},
+  arr/.style={-{Stealth[length=3.3pt,width=2.2pt]}}
+]
+
+% =========================================================================
+% Panel (a): Two-Span Simultaneous Basis Deletion & Cut Collapse (0.00 .. 8.00)
+% =========================================================================
+\node[pl] at (0.0, 7.52) {\textbf{(a)}~Two-span basis deletion \& cut collapse (\texttt{Basis}--\texttt{Step})};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (0.0, 0.0) rectangle (8.00, 7.30);
+
+% Step 1: Cover split at L = a_x + 1
+\fill[okBlue!9] (0.20, 6.16) rectangle (7.80, 7.10);
+\draw[okBlue!70!black, rounded corners=1.5pt, line width=0.5pt] (0.20, 6.16) rectangle (7.80, 7.10);
+\node[sm, text=okBlue!90!black, anchor=west] at (0.34, 6.89) {\textbf{1. Split cover at cut length} $L = A_x + 1$ ($A_x > 0$, any field $F$):};
+\node[ti, anchor=west] at (0.34, 6.59) {Each rank-1 term $v_j = P_j \otimes T_j \in (F^{n+1})^{\otimes L} \otimes (F^{n+1})^{\otimes(k-L)}$ ($j \in \operatorname{Fin} r$).};
+\node[ti, anchor=west, text=black!75] at (0.34, 6.33) {\textbf{Active} $A(j)$: $\exists$ marked prefix $p$ ($\operatorname{count}_x(p) > 0$) with $P_j(p) \neq 0$.};
+
+\draw[arr, black!65, line width=0.55pt] (2.06, 6.16) -- (2.06, 5.84);
+\draw[arr, black!65, line width=0.55pt] (5.94, 6.16) -- (5.94, 5.84);
+
+% Step 2a (left): Two spans U and V (Words.fill / Words.slice)
+\fill[okGreen!7] (0.20, 4.44) rectangle (3.92, 5.82);
+\draw[okGreen!65!black, rounded corners=1.5pt, line width=0.5pt] (0.20, 4.44) rectangle (3.92, 5.82);
+\node[sm, text=okGreen!85!black, anchor=west] at (0.32, 5.61) {\textbf{2a. Prefix slicing} (\texttt{Words.slice})};
+\node[ti, anchor=west] at (0.32, 5.31) {$U = \operatorname{span}\{T_j\}$ covers all valid};
+\node[ti, anchor=west] at (0.32, 5.06) {degree-$(k{-}L)$ suffixes $D_c$.};
+\node[ti, anchor=west] at (0.32, 4.81) {$V = \operatorname{span}\{T_j : A(j)\}$ covers};
+\node[ti, anchor=west, text=black!75] at (0.32, 4.61) {unsaturated $c_x < A_x$ ($c_x{=}A_x$ in $U$).};
+
+% Step 2b (right): Simultaneous basis deletion (Basis.basis)
+\fill[okOrange!8] (4.08, 4.44) rectangle (7.80, 5.82);
+\draw[okOrange!75!black, rounded corners=1.5pt, line width=0.5pt] (4.08, 4.44) rectangle (7.80, 5.82);
+\node[sm, text=okOrange!85!black, anchor=west] at (4.20, 5.61) {\textbf{2b. Basis deletion} (\texttt{Basis.basis})};
+\node[ti, anchor=west] at (4.20, 5.31) {Remove \textbf{inactive} dependent indices};
+\node[ti, anchor=west] at (4.20, 5.06) {first, then active-only relations:};
+\node[ti, anchor=west] at (4.20, 4.81) {$\exists\, S \subseteq \operatorname{Fin} r$ with $\{T_j\}_S$ basis of $U$};
+\node[ti, anchor=west, text=black!75] at (4.20, 4.61) {and $\{T_j\}_{S \cap A}$ basis of $V$.};
+
+\draw[arr, black!65, line width=0.55pt] (2.06, 4.44) -- (2.06, 4.12);
+\draw[arr, black!65, line width=0.55pt] (5.94, 4.44) -- (5.94, 4.12);
+
+% Step 3: Three-step intersection collapse (Drop.cut)
+\fill[okRed!6] (0.20, 1.48) rectangle (7.80, 4.10);
+\draw[okRed!70!black, rounded corners=1.5pt, line width=0.5pt] (0.20, 1.48) rectangle (7.80, 4.10);
+\node[sm, text=okRed!85!black, anchor=west] at (0.34, 3.89) {\textbf{3. Intersection collapse} (\texttt{Drop.cut}): \scalebox{0.65}{$\sum$}$_{j \in S} d_j P_j \otimes T_j = H \in H_k$};
+
+\fill[white] (0.34, 3.04) rectangle (7.66, 3.66);
+\draw[okRed!45!black, rounded corners=1pt, line width=0.35pt] (0.34, 3.04) rectangle (7.66, 3.66);
+\node[ti, anchor=west] at (0.46, 3.47) {\textbf{(i) Active kill:} $H(x^L \Vert \cdot) = 0 \Rightarrow d_j P_j(x^L) = 0$. If $A(j)$ and $d_j \neq 0$,};
+\node[ti, anchor=west, text=black!75] at (0.46, 3.21) {swap zero-$x$ slot with marked slot of $p$: $H$ invariant, $d_j P_j$ flips $\neq 0 \to 0$.};
+
+\fill[white] (0.34, 2.32) rectangle (7.66, 2.94);
+\draw[okRed!45!black, rounded corners=1pt, line width=0.35pt] (0.34, 2.32) rectangle (7.66, 2.94);
+\node[ti, anchor=west] at (0.46, 2.75) {\textbf{(ii) Marked indicators vanish:} $d_j = 0$ for all active $j \Rightarrow$};
+\node[ti, anchor=west, text=black!75] at (0.46, 2.49) {$H(p \Vert \cdot) = 0$ on every marked prefix $p \Rightarrow \alpha_u = 0$ if $u_x > 0$.};
+
+\fill[white] (0.34, 1.60) rectangle (7.66, 2.22);
+\draw[okRed!45!black, rounded corners=1pt, line width=0.35pt] (0.34, 1.60) rectangle (7.66, 2.22);
+\node[ti, anchor=west] at (0.46, 2.03) {\textbf{(iii) Two-span clash:} remaining $u_x = 0 < A_x$ slices lie in $V$};
+\node[ti, anchor=west, text=black!75] at (0.46, 1.77) {(spanned by $S \cap A$) yet expand on inactive $S \setminus A \Rightarrow H = 0$.};
+
+\draw[arr, black!65, line width=0.55pt] (4.00, 1.48) -- (4.00, 1.18);
+
+% Step 4: Numeric truncation inequality
+\fill[okBlue!12] (0.20, 0.18) rectangle (7.80, 1.16);
+\draw[okBlue!80!black, rounded corners=1.5pt, line width=0.6pt] (0.20, 0.18) rectangle (7.80, 1.16);
+\node[sm, text=okBlue!95!black] at (4.00, 0.94) {\textbf{4. Recurrence \& Truncation} (\texttt{Step.recurrence}, \texttt{Counts.truncation}):};
+\node[ti, text=black!90] at (4.00, 0.63) {$r_k \ge h_k + r_{k-L}$ for $L=A_x+1 \le k \le d$, any $A_x>0$, any field $F$.};
+\node[ti, text=black!70] at (4.00, 0.36) {\emph{A least positive coordinate gives the strongest full-order bound.}};
+
+% =========================================================================
+% Panel (b): Box-Weight Cascade N_k on A = (1, 2, 3) & Roots Upper Bound (8.24 .. 16.00)
+% =========================================================================
+\node[pl] at (8.24, 7.52) {\textbf{(b)}~Box cascade for $(1,2,3)$ and complex ranks};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (8.24, 0.0) rectangle (16.00, 7.30);
+
+% Plot area inside (8.24 .. 16.00, y: 2.95 .. 7.12)
+% Origin at (9.08, 3.66): k=0..6 at x = 0.42 + 0.88*k (0.42..5.70); y = 0.24*val for val=0..13 (0..3.12)
+\begin{scope}[shift={(9.08, 3.66)}]
+  % Horizontal grid
+  \foreach \yv in {0, 3, 6, 9, 12} {
+    \draw[black!10, line width=0.35pt] (0, 0.24*\yv) -- (6.22, 0.24*\yv);
+  }
+  % Axes
+  \draw[black!75, line width=0.55pt] (0, 0) -- (6.30, 0);
+  \draw[black!75, line width=0.55pt] (0, 0) -- (0, 3.26);
+
+  % Y ticks
+  \foreach \yv in {0, 3, 6, 9, 12} {
+    \draw[black!70, line width=0.45pt] (0, 0.24*\yv) -- (-0.08, 0.24*\yv);
+    \node[ti, anchor=east] at (-0.13, 0.24*\yv) {$\yv$};
+  }
+  \node[sm, rotate=90] at (-0.54, 1.58) {Cover size $N_k$ / $h_k$};
+
+  % Stacked bars: base N_{k-2} + layer h_k
+  \foreach \kv/\bv/\hv/\tv/\col in {0/0/1/1/okBlue,1/0/3/3/okGreen,2/1/5/6/okBlue,3/3/6/9/okGreen,4/6/5/11/okBlue,5/9/3/12/okGreen,6/11/1/12/okBlue} {
+    \pgfmathsetmacro{\xc}{0.42 + 0.88*\kv}
+    \ifnum\bv>0
+      \fill[\col!22] (\xc-0.25, 0) rectangle (\xc+0.25, 0.24*\bv);
+      \draw[\col!65!black, line width=0.4pt] (\xc-0.25, 0) rectangle (\xc+0.25, 0.24*\bv);
+    \fi
+    \fill[\col!75] (\xc-0.25, 0.24*\bv) rectangle (\xc+0.25, 0.24*\tv);
+    \draw[\col!85!black, line width=0.45pt] (\xc-0.25, 0.24*\bv) rectangle (\xc+0.25, 0.24*\tv);
+    \node[ti, anchor=south] at (\xc, 0.24*\tv + 0.05) {\textbf{$\tv$}};
+    \draw[black!70, line width=0.45pt] (\xc, 0) -- (\xc, -0.08);
+    \node[ti, anchor=north] at (\xc, -0.12) {$k{=}\kv$};
+  }
+
+  % Reference dashed line at B = 12 and C = 6
+  \draw[okRed!85!black, line width=0.75pt, densely dashed] (0, 0.24*12) -- (6.22, 0.24*12);
+  \node[ti, text=okRed!85!black, anchor=west, fill=white, inner sep=1pt] at (0.08, 0.24*12.60) {Complex rank $B = (2{+}1)(3{+}1) = 12$};
+
+  \draw[okOrange!85!black, line width=0.7pt, dotted] (0, 0.24*6) -- (6.22, 0.24*6);
+  \node[ti, text=okOrange!85!black, anchor=west, fill=white, inner sep=1pt] at (0.08, 0.24*6.60) {Complex cactus $C{=}6$};
+
+  % Clean non-overlapping legend strip below x-axis
+  \fill[okBlue!75] (-0.15, -0.52) rectangle (0.09, -0.39);
+  \node[ti, anchor=west] at (0.15, -0.455) {$h_k$: even (blue), odd (green)};
+  \fill[okBlue!22] (3.72, -0.52) rectangle (3.96, -0.39);
+  \draw[okBlue!65!black, line width=0.35pt] (3.72, -0.52) rectangle (3.96, -0.39);
+  \node[ti, anchor=west] at (4.02, -0.455) {Carried $N_{k-2}$ ($L{=}2$)};
+\end{scope}
+
+% Bottom box in Panel (b): Matching Roots-of-Unity Upper Bound (Upper.upper)
+\fill[okGreen!8] (8.44, 0.18) rectangle (15.80, 2.94);
+\draw[okGreen!70!black, rounded corners=1.5pt, line width=0.55pt] (8.44, 0.18) rectangle (15.80, 2.94);
+\node[sm, text=okGreen!85!black, anchor=west] at (8.58, 2.72) {\textbf{Matching Roots-of-Unity Upper Bound} (\texttt{Upper.upper}, \texttt{all\_lists}):};
+\node[ti, anchor=west] at (8.58, 2.40) {Assume $0 < a \le \min_i b_i$ and \texttt{Mix.Roots F b} ($b_i{+}1$ roots of $z^{b_i+1}{=}1$).};
+\node[ti, anchor=west] at (8.58, 2.08) {Grid $v_z = (1, z_1, \dots, z_n)$, weights $\lambda_z = \text{\scalebox{0.62}{$\prod$}}_i \text{\scalebox{0.62}{$\prod$}}_{t \neq z_i} (z_i - t)^{-1}$:};
+\node[ti, anchor=west, text=okBlue!90!black] at (8.58, 1.72) {$\bullet$ At $m=b$ all moments are one. \textbf{Any deficit kills the product.}};
+\node[ti, anchor=west, text=okRed!85!black] at (8.58, 1.38) {$\bullet$ \textbf{With no deficit}, any surplus satisfies $1\le m_i-b_i\le a\le b_i$.};
+\node[ti, anchor=west, text=black!80] at (8.74, 1.10) {Then $0\le q=m_i-(b_i+1)<b_i$, so $M_{Z_i}(m_i)=M_{Z_i}(q)=0$.};
+\node[ti, anchor=west, text=black!75] at (8.74, 0.82) {(Aliasing can occur if $a > b_i$, e.g.\ $A{=}(2,1)$ yields $D_{2,1}{+}D_{0,3}$.)};
+\node[ti, anchor=west, text=okGreen!85!black] at (8.58, 0.44) {$\Rightarrow R_F(D_A) = R_F^{\mathrm{sym}}(D_A) = \text{\scalebox{0.62}{$\prod$}}_i(b_i{+}1)$ ($r_k{=}N_k$ for $0\le k\le d$, Sec.~5).};
+
+\end{tikzpicture}
+\caption{\textbf{General mixed-multiplicity proof architecture and box-weight cascade.}
+\textbf{(a)}~The four-stage all-field lower-bound proof (\texttt{Basis}, \texttt{Words}, \texttt{Drop}, \texttt{Step}) establishes $r_k \ge h_k + r_{k-(A_x+1)}$ for $L=A_x+1\le k\le d$ and any $A_x>0$. A short cut works even when $A_x$ is not minimal.
+\textbf{(b)}~Exact telescoping of $N_k = |\{u \in \prod_i \{0,\dots,b_i\} : |u| \le k\}|$ on $A=(1,2,3)$ ($L=2$, $d=6$), attaining $B = 12 = 2C$ over $\C$ (cactus rank $C = 24/4 = 6$) along the even stride-$2$ chain $1+5+5+1=12$, paired with the factorial-free roots-of-unity Lagrange upper bound (\texttt{Upper.upper}) requiring $a \le \min_i b_i$ to prevent modular aliasing.}
+\label{fig:twospan-architecture}
+\end{figure}
+
+
+\subsection{Two-Span Simultaneous Basis-Deletion}
+\begin{lemma}\label{lem:basis}
+For any finite indexed family $(T_j)_{j\in J}$ in a vector space over $F$ and any $\act\subseteq J$, there is $S\subseteq J$ such that $(T_j)_{j\in S}$ is a basis of the full span and $(T_j)_{j\in S\cap\act}$ is a basis of the active span.
+\end{lemma}
+\begin{proof}
+Start with all indices retained. Keep both spans unchanged. If the retained family is dependent, take a nonzero relation $\sum b_jT_j=0$ on its indices. Whenever possible choose an inactive $i$ with $b_i\ne0$. Erase $i$ using
+\[
+ T_i=-\sum_{j\ne i}(b_j/b_i)T_j.
+\]
+This preserves the full span and leaves the active family unchanged. Otherwise every nonzero coefficient in the relation is active. Choose any $i$ with $b_i\ne0$ and use the same identity; now its right side uses only active vectors with nonzero coefficients. Both spans again survive. Equivalently, any coefficient vector $c$ can be replaced by $c-(c_i/b_i)b$ to clear index $i$, preserving active support when it was required. Each step reduces the retained cardinality. Induction on this cardinality ends in an independent family $S$. Its active subfamily is independent as well, and the two spanning invariants prove the assertion.
+\end{proof}
+This construction needs neither generic scalars nor an assumption that distinct indices have distinct nonzero tails. It applies also when the active span is zero or equals $U$.
+
+\section{The intersection argument and the all-field bound}\label{sec:lower}
+\subsection{What the selected tails force}
+Keep $K=L+k\le d$, $L=A_x+1$ and $A_x>0$. Apply Lemma~\ref{lem:basis} to the tails. Independence gives a useful rule: if two expansions supported on $S$ represent the same function of $z$, their coefficients agree at every index, by subtracting the expansions. We will use this rule at several different prefixes. It does not require independence of the \emph{prefixes} or the whole products.
+
+\begin{lemma}[Intersection at the cut]\label{lem:cut}
+Let the tails indexed by $S$ be independent and suppose the tails in $S\cap\act$ span every valid unsaturated degree-$k$ indicator. Then
+\begin{equation}\label{eq:cut}
+ H_K\cap\spn\{P_j\otimes T_j:j\in S\}=\{0\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take an element of the intersection and express it both ways:
+\begin{equation}\label{eq:two}
+ H(p\cat z)=\sum_{j\in S}\delta_j P_j(p)T_j(z)
+ =\sum_{\substack{u\le A\\\wt u=K}}\alpha_u D_u(p\cat z).
+\end{equation}
+It suffices to show that all $\alpha_u$ vanish. The coefficients $\delta_j$ are fixed across prefixes.
+
+\smallskip\noindent\emph{First, all active coefficients $\delta_j$ vanish.}
+For the constant prefix $X=x^L$ the right side is zero for every suffix, since $L>A_x$. Independence of the selected tails implies $\delta_jP_j(X)=0$ for each $j\in S$. Suppose that $j$ is active and $\delta_j\ne0$. Then $P_j(X)=0$, so at least one factor, say $v_{jq}$, satisfies $v_{jq}(x)=0$. This uses that a field has no zero divisors. Take a marked prefix $p$ with $P_j(p)\ne0$, and a position $s$ with $p_s=x$. Necessarily $s\ne q$. Swap positions $q,s$ to form $p'$. We have
+\[
+ \hist(p')=\hist(p),\qquad P_j(p')=0,
+ \qquad H(p'\cat z)=H(p\cat z)\quad\text{for every }z.
+\]
+The last assertion follows from the indicator expansion. Uniqueness in the selected tails now gives $\delta_jP_j(p)=\delta_jP_j(p')=0$, a contradiction. The summands need not be invariant under the transposition; it is $H$ that is invariant.
+
+\smallskip\noindent\emph{Second, $\alpha_u=0$ whenever $u_x>0$.}
+For every marked $p$, the active coefficients just vanished and each inactive prefix evaluates to zero by definition. Thus $H(p\cat z)=0$ for all $z$. Given $u_x>0$, write a word of content $u$ beginning with $x$, followed by a word of content $u-e_x$. Its prefix of length $L$ is marked. Evaluating the indicator expansion there gives $\alpha_u=0$.
+
+\smallskip\noindent\emph{Third, each remaining slice is zero.}
+Fix any $p$ and put $v=\hist(p)$. For $u_x=0$ the slice of $D_u$ is zero if $v\not\le u$, and is $D_{u-v}$ otherwise. In the latter case $u-v$ is valid of degree $k$ and $(u-v)_x=0<A_x$. Thus $H(p\cat\cdot)$ lies in the selected active span. At the same time the first expansion in~\eqref{eq:two} uses only selected inactive tails. The two spans intersect trivially: subtracting representations gives a relation on independent tails with disjoint coefficient supports. Hence this slice is zero. Since $p$ was arbitrary, $H=0$, and evaluation at each valid content gives the required vanishing of the $\alpha_u$.
+\end{proof}
+
+A zero prefix could leave a nonzero $\delta_j$ on an inactive index; no statement about such a coefficient is needed. The strict inequality $0<A_x$ in the last step is essential: for $A=(0,1)$ the would-be lower bound is $2$ for a single vector of rank one.
+
+
+\subsection{Counting products outside the selected set}
+\begin{proposition}[Truncation]\label{prop:trunc}
+For any $A$, any $x$ with $A_x>0$ and $L=A_x+1$, one has
+\begin{equation}\label{eq:trunc}
+ r_{L+k}\ge h_{L+k}+r_k\qquad(0\le k\le d-L).
+\end{equation}
+More precisely, given a cover of length $r$ at degree $L+k$ and $m$ distinct valid indicators there, one obtains a cover of length $q$ at degree $k$ with $m+q\le r$.
+\end{proposition}
+\begin{proof}
+By Lemmas~\ref{lem:slice} and~\ref{lem:basis}, the selected tails cover $H_k$ and the selected active ones span all unsaturated indicators. They therefore meet the hypotheses of Lemma~\ref{lem:cut}. Put $q=|S|$. For each requested indicator $D_{u_i}$ choose a coefficient vector $c^{(i)}\in F^r$ expressing it in the original cover. Restrict all these vectors to $J\setminus S$, where $J=\{1,\ldots,r\}$.
+
+If $m>r-q$, these $m$ restricted vectors in $F^{r-q}$ admit a nonzero relation with coefficients $\beta_i$: row reduction of the matrix with these columns gives at most $r-q$ pivots, hence a free variable that can be set to one. Consequently $c=\sum_i\beta_i c^{(i)}$ is supported on $S$, and
+\[
+ \sum_{i=1}^m\beta_iD_{u_i}=\sum_{j\in S}c_jP_j\otimes T_j\in H_{L+k}.
+\]
+The intersection lemma makes this combination zero, contradicting independence of the distinct indicators. Thus $m+q\le r$. The selected tails are still products and $q\ge r_k$. Take all $h_{L+k}$ indicators and a minimum cover to obtain~\eqref{eq:trunc}.
+\end{proof}
+
+In particular the term $q$ counts actual slots in a list, not a presumed dimension of the span of the selected whole products. A dimension argument that assigned dimension $q$ to that span without checking for zero prefixes would not suffice.
+
+\subsection{Summing the layers}
+Relabel $x$ as zero. The remaining coordinates form the box
+\[
+ \boxset=\prod_{i=1}^n\{0,\ldots,b_i\},\qquad
+ N_k=\#\{u\in\boxset:\wt u\le k\},\qquad N_k=0\text{ for }k<0.
+\]
+Here $\wt u$ is the sum of the coordinates. The empty box product has one point of weight zero.
+
+\begin{lemma}[Layer identity]\label{lem:layer}
+For $0\le K\le d$ one has $N_K=h_K+N_{K-L}$.
+\end{lemma}
+\begin{proof}
+Among the points of weight at most $K$, separate those of weight at most $K-L$. The remaining points satisfy $K-a\le\wt u\le K$. Send such a point to $(K-\wt u,u)$. The first coordinate belongs to $\{0,\ldots,a\}$, so the result is a valid histogram of degree $K$. Forgetting the first coordinate is an inverse, since the total fixes that coordinate. The number of remaining points is therefore $h_K$ by~\eqref{eq:h}.
+\end{proof}
+
+\begin{theorem}[Lower bound at every degree]\label{thm:cascade}
+Over every field, $r_K\ge N_K$ for $0\le K\le d$.
+\end{theorem}
+\begin{proof}
+Use strong induction on $K$. If $K<L$, Lemma~\ref{lem:layer} gives $N_K=h_K$, and the dimension bound suffices. If $K\ge L$, then $0\le K-L<K$ and $K\le d$, so Proposition~\ref{prop:trunc}, induction and the layer identity yield
+\[
+ r_K\ge h_K+r_{K-L}\ge h_K+N_{K-L}=N_K.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, lower bound]
+At $K=d$ all points qualify because $\wt u\le\sum b_i=d-a$. By Lemma~\ref{lem:top} and Theorem~\ref{thm:cascade}, $R_F(D_A)=r_d\ge N_d=|\boxset|=B$.
+\end{proof}
+
+\begin{example}[The mixed cut for $(1,2,3)$]\label{ex:123}
+Here $L=2$. The degree counts of $\{0,1,2\}\times\{0,1,2,3\}$ are $1,2,3,3,2,1$. Multiplication by $1+t$ gives $(h_0,\ldots,h_6)=(1,3,5,6,5,3,1)$. Thus $r_6\ge h_6+h_4+h_2+h_0=1+5+5+1=12$. The largest individual $h_k$ is only six.
+\end{example}
+
+\paragraph{What the non-minimum choice means.}
+The proof never used $a\le b_i$. This simplifies the argument: one may cut at $A_x+1$ for \emph{any} positive coordinate. It is not a stronger numerical conclusion than the minimum-coordinate formula for all positive tuples. Indeed, a simultaneous permutation of the alphabet in all slots carries products to products and has an inverse of the same kind, so it preserves rank. For a minimum index $i_*$,
+\[
+ \prod_{j\ne x}(A_j+1)=
+ \frac{A_{i_*}+1}{A_x+1}\prod_{j\ne i_*}(A_j+1)
+ \le\prod_{j\ne i_*}(A_j+1).
+\]
+Thus the other bounds follow by permutation and weakening. On $(1,2,3)$ the three choices give $12,8,6$, respectively. Zero coordinates can be discarded: inclusion of the smaller alphabet and projection back to it both preserve products up to zero and carry the corresponding indicators to one another. The same reasoning works for powers. Minimality enters the matching grid argument, not the lower bound.
+
+\section{Matching powers and the polynomial interpretation}\label{sec:upper}
+\subsection{A coefficient functional}
+Let $Z\subset F$ consist of $b+1$ distinct nodes. For $z\in Z$ write
+\[
+ \lambda_Z(z)=\left(\prod_{t\in Z\setminus\{z\}}(z-t)\right)^{-1},
+ \qquad M_Z(j)=\sum_{z\in Z}\lambda_Z(z)z^j .
+\]
+The empty product is one and zeroth powers equal one, including at zero.
+\begin{lemma}\label{lem:mom}
+For $0\le j<b$ one has $M_Z(j)=0$, and $M_Z(b)=1$. Also $M_Z(b+1)=\sum_{z\in Z}z$. If $z^{b+1}=1$ for all $z\in Z$, then $M_Z(j+b+1)=M_Z(j)$ for all $j\ge0$.
+\end{lemma}
+\begin{proof}
+The polynomial $\ell_z(X)=\lambda_Z(z)\prod_{t\ne z}(X-t)$, with $t$ ranging over $Z$, equals one at $z$ and zero at the other nodes. For $\deg f\le b$ the difference $f-\sum_z f(z)\ell_z$ has degree at most $b$ and $b+1$ distinct roots, hence vanishes: division by the corresponding linear factors would otherwise force degree at least $b+1$. Compare coefficients of $X^b$ for $f=X^j$. For the next moment use $f=X^{b+1}-\prod_{t\in Z}(X-t)$, of degree at most $b$ with values $z^{b+1}$ and coefficient $\sum_t t$ at $X^b$. The last assertion follows term by term.
+\end{proof}
+
+\subsection{No surplus survives the grid}
+For each $i$ choose $Z_i$ of size $b_i+1$ as in the roots hypothesis. Set $Z=\prod_i Z_i$. At $z=(z_i)\in Z$ define
+\[
+ v_z=(1,z_1,\ldots,z_n),\qquad \lambda_z=\prod_i\lambda_{Z_i}(z_i).
+\]
+\begin{proposition}\label{prop:grid}
+If $a\le b_i$ for every $i$, then
+\begin{equation}\label{eq:grid}
+ D_A=\sum_{z\in Z}\lambda_z v_z^{\otimes d}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+At a word of content $(m_0,m_1,\ldots,m_n)$ the right side factors by distributivity as
+\[
+ \sum_{z\in Z}\prod_i\lambda_{Z_i}(z_i)z_i^{m_i}
+ =\prod_{i=1}^n M_{Z_i}(m_i).
+\]
+If every $m_i=b_i$ for $i>0$, then $m_0=a$ by the total and the product equals one. If any $m_i<b_i$ for $i>0$, that factor vanishes. Otherwise all tail counts reach their targets and at least one, say $m_i$, exceeds its target. Its surplus satisfies
+\[
+ 1\le m_i-b_i\le\sum_{j=1}^n(m_j-b_j)=a-m_0\le a\le b_i.
+\]
+Consequently $q=m_i-(b_i+1)$ lies between zero and $b_i-1$. By Lemma~\ref{lem:mom} the moment at $m_i$ equals the moment at $q$, hence is zero. These cases determine every entry. When $n=0$ the unique grid point contributes the single constant product $1$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+The grid has $B$ points, so Lemma~\ref{lem:top}, the lower bound and~\eqref{eq:grid} give
+\[
+ B\le R_F(D_A)\le R_F^\sy(D_A)\le B.\qedhere
+\]
+\end{proof}
+
+The argument requires distinct nodes, not division by $d!$. A non-minimal head can, however, allow a second exponent to give the same moment: take $(a,b)=(2,1)$ and $Z_1=\{1,-1\}$ in $\F_5$. The moments at $0,1,2,3$ are $0,1,0,1$. Formula~\eqref{eq:grid} would produce $D_{2,1}+D_{0,3}$, not $D_{2,1}$.
+
+\subsection{From word coefficients to homogeneous forms}
+Use formal polynomials, not polynomial functions on the field. For $T$ of order $d$ define its diagonal
+\begin{equation}\label{eq:diag}
+ \Delta T=\sum_{w\in I^d} T(w)\prod_{s=1}^d X_{w_s},
+ \qquad [X^c]\Delta T=\sum_{\hist(w)=c}T(w).
+\end{equation}
+For any $v$, distributivity gives $\Delta(v^{\otimes d})=(\sum_i v_i X_i)^d$.
+\begin{lemma}\label{lem:mult}
+Let $M(c)$ count words with content $c$ and total $k$. Then, in $\N$,
+\[
+ M(c)\prod_i c_i!=k!.
+\]
+In $F[X_0,\ldots,X_n]$ the diagonal of $D_A$ is $\overline{M(A)}X^A$, with the bar denoting the canonical map from the integers to the coefficient field $F$.
+\end{lemma}
+\begin{proof}
+At $k=0$ the one empty word gives the formula. For $k>0$ partition by first letter, obtaining $M(c)=\sum_{i:c_i>0}M(c-e_i)$. After multiplying by $\prod_j c_j!$, the $i$th term is $c_i(k-1)!$ by induction, since $c_i!=c_i(c_i-1)!$. Their sum is $k(k-1)!=k!$. The diagonal assertion follows from~\eqref{eq:diag}: off $A$ all summands are zero and at $A$ each of the $M(A)$ words contributes one.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:complex}]
+Two words have the same content precisely when a slot permutation takes one to the other: match separately the positions carrying each letter. Consequently the indicators of all contents of degree $d$ form a basis of the symmetric tensors. In characteristic zero every $\overline{M(c)}$ is nonzero. Lemma~\ref{lem:mult} therefore sends this basis to nonzero multiples of the monomial basis, proving that $\Delta$ restricts to an isomorphism. A sum of weighted powers corresponds in both directions to a sum of weighted powers of linear forms, by this injectivity and the pure-power identity above.
+
+In an algebraically closed characteristic-zero field, $X^{b_i+1}-1$ splits, and its derivative $(b_i+1)X^{b_i}$ is nonzero at every root, so all roots are distinct. Over $\C$ one may take $\exp(2\pi\mathrm i j/(b_i+1))$ for $0\le j\le b_i$. Every scalar has a $d$th root, so weights can be absorbed into the linear forms. Nonzero rescaling preserves both ranks by scaling a decomposition and then scaling back. The tensor of $X^A$ is $\overline{M(A)}^{-1}D_A$; applying Theorem~\ref{thm:main} with a smallest exponent first proves the claim.
+\end{proof}
+
+\section{Exact covers in every degree}\label{sec:grid}
+A simultaneous cover need not be a basis of $H_k$: we may have to span a larger space to obtain it from products. We now identify such a space of the least possible dimension. Denote by $r_k^\sy$ the minimum cover length when the list is restricted to powers $v^{\otimes k}$, again allowing $\infty$.
+
+\begin{theorem}[Intermediate degrees; written extension]\label{thm:all}
+Let $a>0$ and $a\le b_i$ for every $i$. Assume the roots hypothesis of Theorem~\ref{thm:main}. Then
+\[
+ r_k=r_k^\sy=N_k\qquad(0\le k\le d).
+\]
+In particular, equality holds in~\eqref{eq:trunc} for the cut $L=a+1$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:cascade} gives $N_k\le r_k\le r_k^\sy$. For the reverse inequality, form the matrix $E_k$ with rows indexed by $w\in I^k$ and columns by $z\in Z$, with column $v_z^{\otimes k}$ as in Section~\ref{sec:upper}. Write $m=\hist(w)$ and define the reduced tail
+\[
+ \rho(w)_i=m_i\bmod (b_i+1),\qquad 1\le i\le n.
+\]
+The row at $w$ is $(z^{\rho(w)})_{z\in Z}$, since $z_i^{b_i+1}=1$. The image of $\rho$ consists exactly of $u\in\boxset$ with $\wt u\le k$: reduction cannot increase the weight, and a word with content $(k-\wt u,u)$ realizes any such $u$. That word need not be valid; all words index the matrix.
+
+The rows $(z^u)_{z\in Z}$ for the entire box are independent. Indeed, a polynomial of individual degrees at most $b_i$ vanishing on $Z$ is zero. For $n=0$ it is a constant evaluated at the unique empty tuple. Inductively, fix the first $n-1$ nodes and view the polynomial as a univariate polynomial in the last variable. Its $b_n+1$ distinct roots force each coefficient to vanish at that fixed tuple. Induction applied to each coefficient finishes the proof. This is the invertibility of the tensor product of the univariate Vandermonde matrices.
+
+Thus $E_k$ has row rank $N_k$ and hence column rank $N_k$: elementary row reduction preserves column relations and row rank, and the number of pivots counts both ranks. The column space lies in the space of functions constant on fibers of $\rho$. This latter space also has dimension $N_k$, with the fiber indicators as a basis. The two spaces are equal.
+
+It remains to check that $D_c$ belongs to this space for every valid $c$ of degree $k$. A word with the same reduced tail as $c$ must have
+\[
+ m_i=c_i+t_i(b_i+1)\quad(i>0),\qquad
+ m_0=c_0-\sum_{i>0}t_i(b_i+1),\qquad t_i\in\N,
+\]
+because $0\le c_i\le b_i$. Even one positive $t_i$ costs more than $a\ge c_0$, which would make $m_0$ negative. Thus $m=c$. The fiber contains just one histogram, not necessarily just one word. Its indicator is precisely $D_c$. Selecting $N_k$ independent columns of $E_k$ therefore gives a cover by powers. At $k=0$ this selects the single empty product. The layer identity now gives equality in the recurrence.
+\end{proof}
+
+
+\paragraph{Verification boundary.}
+The lower inequality for every degree is kernel-checked in \lean{Mix.cascade}, and the full-order equality in \lean{Mix.general_monomial_comon_equality}. The intermediate-degree upper bound by a column basis is a written proof, not a Lean theorem in this release. Fourteen finite grid examples were checked separately. They illustrate the argument but supply no step of either general proof. In particular, Section~\ref{sec:upper} does not depend on this extension.
+
+\section{Small fields and the limits of the formulas}\label{sec:fields}
+There are three distinct issues: whether enough powers exist to span the tensor, whether unrestricted products attain $B$, and whether passing to a polynomial loses information. Table~\ref{tab:fields} separates them. All ranks there are tensor ranks; $B$ uses a smallest positive coordinate. Figure~\ref{fig:rank-landscape} compares these examples with the complex ranks.
+\AddToHookNext{env/figure/begin}{\let\normalbinom\tbinom
+\renewcommand{\tbinom}[2]{\vcenter{\hbox{\scalebox{.63}{$\normalbinom{#1}{#2}$}}}}}
+\AddToHookNext{env/figure/end}{\par\smallskip\raggedright\footnotesize
+\textit{Source and scope.} The ordinary rank of $D_{1,1,1}$ in panel (b) is due to Krishna and Makam (2018) \citep{KrishnaMakam2018,KrishnaMakam2021}. The comparison with seven powers is given below, not by the general Lean theorem. The characteristic-zero condition is a sufficient hypothesis for identification in every degree, not a necessary condition in each instance.\par}
+% Requires in preamble: \usepackage{tikz,amsmath,amssymb}, \usetikzlibrary{arrows.meta}
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[
+  line join=round,
+  font=\sffamily\fontsize{6.6}{8.0}\selectfont,
+  sm/.style={inner sep=0pt, font=\sffamily\fontsize{5.9}{7.1}\selectfont},
+  ti/.style={inner sep=0pt, font=\sffamily\fontsize{5.2}{6.3}\selectfont},
+  pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{7.1}{8.5}\selectfont},
+  arr/.style={-{Stealth[length=3.3pt,width=2.2pt]}}
+]
+
+% =========================================================================
+% Panel (a): Exact Rank B vs Cactus Rank C Across Mixed Tuples (0.00 .. 7.80)
+% =========================================================================
+\node[pl] at (0.0, 7.52) {\textbf{(a)}~Complex ordinary/Waring rank $B$ vs.\ cactus rank $C$};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (0.0, 0.0) rectangle (7.80, 7.30);
+
+% Horizontal grouped bar chart: origin at (1.50, 0.96), x = 0.118 * rank (0..36 -> 0..4.25)
+% 7 rows at y = 0.78 * idx + 0.42 for idx = 0..6 (0.42 .. 5.10)
+\begin{scope}[shift={(1.50, 0.96)}]
+  % Vertical grid
+  \foreach \xv in {0, 6, 12, 18, 24, 30, 36} {
+    \draw[black!10, line width=0.35pt] (0.118*\xv, 0) -- (0.118*\xv, 5.56);
+  }
+  % Axes
+  \draw[black!75, line width=0.55pt] (0, 0) -- (4.50, 0);
+  \draw[black!75, line width=0.55pt] (0, 0) -- (0, 5.60);
+
+  % X ticks
+  \foreach \xv in {0, 6, 12, 18, 24, 30, 36} {
+    \draw[black!70, line width=0.45pt] (0.118*\xv, 0) -- (0.118*\xv, -0.08);
+    \node[ti, anchor=north] at (0.118*\xv, -0.13) {$\xv$};
+  }
+  \node[sm] at (2.25, -0.50) {Complex tensor / cactus rank};
+
+  % Rows (bottom to top: idx 0..6)
+  \foreach \idx/\lbl/\cv/\bv/\rat in {0/{$(1,2,3)$}/6/12/{$2.00{\times}$},1/{$(2,2,3)$}/9/12/{$1.33{\times}$},2/{$(2,3,5)$}/12/24/{$2.00{\times}$},3/{$(1,1,2,2)$}/12/18/{$1.50{\times}$},4/{$(1,1,1,1,2)$}/16/24/{$1.50{\times}$},5/{$(1,2,2,3)$}/18/36/{$2.00{\times}$},6/{$(2,2,2,3)$}/27/36/{$1.33{\times}$}} {
+    \pgfmathsetmacro{\yc}{0.42 + 0.78*\idx}
+    \node[ti, anchor=east] at (-0.12, \yc) {\lbl};
+    % Lower bar: Cactus rank C (okOrange!65)
+    \fill[okOrange!65] (0, \yc - 0.22) rectangle (0.118*\cv, \yc - 0.01);
+    \draw[okOrange!85!black, line width=0.4pt] (0, \yc - 0.22) rectangle (0.118*\cv, \yc - 0.01);
+    \node[ti, anchor=west, text=okOrange!80!black] at (0.118*\cv + 0.08, \yc - 0.115) {$C{=}\cv$};
+    % Upper bar: Exact rank B (okBlue!78)
+    \fill[okBlue!78] (0, \yc + 0.01) rectangle (0.118*\bv, \yc + 0.22);
+    \draw[okBlue!90!black, line width=0.4pt] (0, \yc + 0.01) rectangle (0.118*\bv, \yc + 0.22);
+    \node[ti, anchor=west, text=okBlue!90!black] at (0.118*\bv + 0.08, \yc + 0.115) {\textbf{$B{=}\bv$} (\rat)};
+  }
+
+  % Clean non-overlapping 2-row legend at top inside panel
+  \fill[okBlue!78] (0.04, 5.96) rectangle (0.30, 6.10);
+  \node[ti, anchor=west] at (0.38, 6.03) {$B = \text{\scalebox{0.62}{$\prod$}}_{i \ge 2}(a_i{+}1)$: exact $R{=}R^{\mathrm{sym}}$ (\texttt{Mix.all\_lists})};
+  \fill[okOrange!65] (0.04, 5.66) rectangle (0.30, 5.80);
+  \node[ti, anchor=west] at (0.38, 5.73) {$C = \text{\scalebox{0.62}{$\prod$}}_{i < m}(a_i{+}1)$: cactus rank (Han et al.\ Thm.~4.3)};
+\end{scope}
+
+% =========================================================================
+% Panel (b): Exact Finite-Field & Characteristic Boundary Landscape (8.06 .. 16.00)
+% =========================================================================
+\node[pl] at (8.06, 7.52) {\textbf{(b)}~Finite-field landscape \& characteristic boundaries};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (8.06, 0.0) rectangle (16.00, 7.30);
+
+% Block 1: F_2 exhaustive table (y: 4.82 .. 7.10)
+\fill[okRed!6] (8.26, 4.78) rectangle (15.80, 7.10);
+\draw[okRed!70!black, rounded corners=1.5pt, line width=0.5pt] (8.26, 4.78) rectangle (15.80, 7.10);
+\node[sm, text=okRed!85!black, anchor=west] at (8.40, 6.89) {\textbf{1. Binary field $\mathbb{F}_2$}: strict Comon gaps \& symmetric impossibility};
+
+% Compact header + 5 rows inside Block 1
+\fill[okRed!15] (8.38, 6.42) rectangle (15.68, 6.70);
+\node[ti, anchor=west] at (8.46, 6.56) {\textbf{Tensor}};
+\node[ti, anchor=center] at (9.84, 6.56) {\textbf{LB $B$}};
+\node[ti, anchor=center] at (10.74, 6.56) {\textbf{$R_{\mathbb{F}_2}$}};
+\node[ti, anchor=center] at (11.74, 6.56) {\textbf{$R^{\mathrm{sym}}_{\mathbb{F}_2}$}};
+\node[ti, anchor=west] at (12.36, 6.56) {\textbf{Regime (exact BFS/MITM)}};
+
+\foreach \ry/\tn/\lb/\rf/\rs/\note in {6.18/{$D_{1,1}$}/2/2/3/{Comon gap $2 < 3$},5.88/{$D_{1,2}$}/3/3/{$\infty$}/{LB attained; no sym.\ decomp.},5.58/{$D_{1,3}$}/4/4/{$\infty$}/{LB attained; no sym.\ decomp.},5.28/{$D_{2,2}$}/3/{\textbf{5}}/{$\infty$}/{$R_{\mathbb{F}_2} > B$ ($|\mu_3|=1$)},4.98/{$D_{1,1,1}$}/4/{\textbf{5}}/7/{$\operatorname{perm}_3$: $R_{\mathbb{F}_2} > 4$, gap $5 < 7$}} {
+  \draw[black!12, line width=0.3pt] (8.38, \ry+0.15) -- (15.68, \ry+0.15);
+  \node[ti, anchor=west] at (8.46, \ry) {\tn};
+  \node[ti, anchor=center] at (9.84, \ry) {\lb};
+  \node[ti, anchor=center, text=okRed!85!black] at (10.74, \ry) {\rf};
+  \node[ti, anchor=center] at (11.74, \ry) {\rs};
+  \node[ti, anchor=west, text=black!80] at (12.36, \ry) {\note};
+}
+
+% Block 2: F_3 tensor-vs-polynomial non-equivalence (y: 3.04 .. 4.66)
+\fill[okPurple!9] (8.26, 3.04) rectangle (15.80, 4.66);
+\draw[okPurple!65!black, rounded corners=1.5pt, line width=0.5pt] (8.26, 3.04) rectangle (15.80, 4.66);
+\node[sm, text=okPurple!55!black, anchor=west] at (8.40, 4.45) {\textbf{2. $\mathbb{F}_3$ tensor vs.\ polynomial separation} ($\operatorname{char} \nmid M$ is one-way!):};
+\node[ti, anchor=west] at (8.40, 4.13) {For $D_{3,3}$ over $\mathbb{F}_3$: $M(3,3) = \tbinom{6}{3} = 20 \equiv 2 \not\equiv 0 \pmod{3}$, yet};
+\node[ti, anchor=west, text=okPurple!55!black] at (8.40, 3.84) {$x^3 y^3 = 2[(x+y)^6 - x^6 - y^6]$ ($\Rightarrow R_{\mathbb{F}_3}^{\mathrm{poly}} \le 3$; exact $2$),};
+\node[ti, anchor=west, text=okPurple!55!black] at (8.40, 3.55) {while $3|3$ flattening ($4{\times}4$ anti-id.) forces $4 \le R_{\mathbb{F}_3} \le R_{\mathbb{F}_3}^{\mathrm{sym}}$.};
+\node[ti, anchor=west, text=black!80] at (8.40, 3.24) {$d!\neq 0$ in $F$ suffices; $\operatorname{char}(F)\nmid M$ alone does not.};
+
+% Block 3: F_5 sufficiency & vanishing diagonal (y: 1.48 .. 2.88)
+\fill[okGreen!8] (8.26, 1.48) rectangle (15.80, 2.88);
+\draw[okGreen!70!black, rounded corners=1.5pt, line width=0.5pt] (8.26, 1.48) rectangle (15.80, 2.88);
+\node[sm, text=okGreen!85!black, anchor=west] at (8.40, 2.67) {\textbf{3. $\mathbb{F}_5$}: roots sufficient (not necessary) \& vanishing diagonal};
+\node[ti, anchor=west] at (8.40, 2.36) {$\bullet$ $D_{1,1,2,2}$ ($18$), $D_{1,1,1,1,2}$ ($24$): zero-sum $\{0,1,4\}$; $|\mu_3(\F_5)|=1$.};
+\node[ti, anchor=west] at (8.40, 2.06) {$\bullet$ $D_{3,3}$ (\texttt{three\_three}): $R{=}R^{\mathrm{sym}}{=}4$ via $4$th roots; $M{=}20 \equiv 0 \pmod{5}$.};
+\node[ti, anchor=west, text=black!75] at (8.40, 1.72) {Liu 4.1: $m$ copies of $q{-}1$, $m,q\ge2$, $(m,q)\ne(2,2)$: need $|\mu_q(F)|{=}q$.};
+
+% Block 4: Q and C exact scope (y: 0.18 .. 1.32)
+\fill[okBlue!9] (8.26, 0.18) rectangle (15.80, 1.32);
+\draw[okBlue!75!black, rounded corners=1.5pt, line width=0.5pt] (8.26, 0.18) rectangle (15.80, 1.32);
+\node[sm, text=okBlue!90!black, anchor=west] at (8.40, 1.11) {\textbf{4. Characteristic zero ($\mathbb{Q}$ and $\mathbb{C}$)} — exact scope boundary};
+\node[ti, anchor=west] at (8.40, 0.78) {$\bullet$ $\Q$, $a{=}1$: $R{=}R^{\rm sym}{=}B$ (\texttt{Mix.rational\_head\_one}).};
+\node[ti, anchor=west] at (8.40, 0.44) {$\bullet$ $\mathbb{C}$: $R_{\mathbb{C}}{=}R^{\mathrm{sym}}_{\mathbb{C}}{=}B$ for all monomials (general Comon false; Lovitz~2026).};
+
+\end{tikzpicture}
+\caption{\textbf{Complex rank gaps above cactus rank and finite-field boundaries.}
+\textbf{(a)}~Over $\C$, for the displayed tuples, ordinary and Waring rank $B = \prod_{i \ge 2}(a_i+1)$ exceeds the Segre cactus rank $C = \prod_{i < m}(a_i+1)$ by up to $2.00\times$ (e.g., $B = 12$ vs.\ $C = 24/4 = 6$ for $(1,2,3)$, closing the open interval left in Han et al., \texttt{arXiv:2612.34894v1} Remark~4.4).
+\textbf{(b)}~Finite-field examples: over $\mathbb{F}_2$, ordinary rank exceeds $B$ on $D_{2,2}$ ($5 > 3$) and $D_{1,1,1}$ ($5 > 4$) while symmetric decompositions do not exist for $D_{1,2}, D_{1,3}, D_{2,2}$; over $\mathbb{F}_3$, $D_{3,3}$ separates polynomial Waring rank ($\le 3$, exact $2$) from tensor rank ($\ge 4$) despite $3 \nmid M(3,3) = 20$; over $\mathbb{F}_5$, zero-sum grids attain equality without nontrivial cube roots of unity and $D_{3,3}$ attains rank $4$ despite vanishing diagonal. The rational witness is independent of CKOV Theorem~3.5 on real versus complex Waring rank.}
+\label{fig:rank-landscape}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact ranks over two small fields. The column $B$ is both the complex rank and the field-independent lower bound. Infinity means nonexistence of a weighted symmetric decomposition. The ordinary rank for $(1,1,1)$ is due to Krishna and Makam (2018) \citep{KrishnaMakam2018,KrishnaMakam2021}.}\label{tab:fields}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+$F$ & $A$ & $B$ & $R_F$ & $R_F^\sy$ & Feature\\\midrule
+$\F_2$ & $(1,1)$ &2&2&3& Finite strict gap\\
+& $(1,2)$ &3&3&$\infty$& No power sum\\
+& $(1,3)$ &4&4&$\infty$& No power sum\\
+& $(2,2)$ &3&5&$\infty$& Ordinary rank exceeds $B$\\
+& $(1,1,1)$ &4&5&7& Ordinary rank \citep{KrishnaMakam2018}\\\midrule
+$\F_5$ & $(1,1,2,2)$ &18&18&18& Zero-sum nodes\\
+& $(1,1,1,1,2)$ &24&24&24& Zero-sum nodes\\
+& $(3,3)$ &4&4&4& Four roots; zero diagonal\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Binary words over the two-element field}
+For $D_{1,b}$ the $b+1$ coordinate words give the upper bound matching~\eqref{eq:lower}. For a binary vector $v$ over $\F_2$ and $0<j<d$, one has $v_0^j v_1^{d-j}=v_0v_1$. Every sum of powers is therefore constant on \emph{all} mixed words. This rules out $D_{1,2},D_{1,3},D_{2,2}$. In particular $R_{\F_2}^\sy(D_{1,2})=\infty$ although its ordinary rank is three. At order two the only nonzero vectors are $x=e_0$, $y=e_1$ and $s=x+y$. To obtain the mixed entries one must use $s^{\otimes2}$ an odd number of times. Clearing both pure entries then requires both $x^{\otimes2}$ and $y^{\otimes2}$. These three terms suffice.
+
+\pagebreak[3]
+\begin{proposition}\label{prop:five}
+$R_{\F_2}(D_{2,2})=5>3$.
+\end{proposition}
+\begin{proof}
+Use juxtaposition for tensor products, and $s=x+y$ as above. An explicit five-term decomposition is
+\[
+ xxyy+xyxy+yxxs+yssx+syyx.
+\]
+Indeed expansion cancels pairs of $yxxx$ and $yyyx$ and leaves precisely the six words with two copies of each letter.
+
+For the converse, contract the first slot against each of the three nonzero binary covectors. The coordinate contractions are $D_{1,2}$ and $D_{2,1}$, each of rank three. Their sum $U$ is one on all mixed words of length three. Its two matrix slices in the next slot are
+\[
+ \begin{pmatrix}0&1\\1&1\end{pmatrix},\qquad
+ \begin{pmatrix}1&1\\1&0\end{pmatrix}.
+\]
+These and their sum are invertible, so their two-dimensional span contains no rank-one matrix. A decomposition of $U$ into at most two products would span both slices by at most two rank-one matrices, forcing their span to equal this plane, a contradiction. Thus all three contractions have rank at least three. Each nonzero first vector survives exactly two of the contractions, since its annihilator contains one nonzero covector. Summing the numbers of surviving terms gives $2r\ge9$, so $r\ge5$.
+\end{proof}
+
+\subsection{The order-three permanent}
+The six words of $D_{1,1,1}$ are the permutations of three letters. This is the $3\times3$ permanent tensor and, in characteristic two, also the determinant tensor. Krishna and Makam (2018, \texttt{arXiv:1801.00496}) \citep{KrishnaMakam2018,KrishnaMakam2021} proved the ordinary rank five in characteristic two; see also Liu \citep[Thm.~1.1]{Liu2026Permanent}. We include a direct certificate to compare this known value with weighted symmetric rank over $\F_2$. This comparison is a written argument with finite checks, separate from the pure-\texttt{Init} Lean proof of the general bound.
+
+\begin{proposition}
+Over $\F_2$, $R(D_{1,1,1})=5$ \citep{KrishnaMakam2018}, whereas $R^\sy(D_{1,1,1})=7$.
+\end{proposition}
+\begin{proof}
+Use $x,y,z$ for the basis, $s=x+y+z$, and juxtaposition for products. The five terms
+\[
+ xy(x+y)+zs(y+z)+(x+z)(y+z)s+(y+z)(x+z)z+sz(x+z)
+\]
+give the tensor. In fact collecting at first letters $x,y,z$ gives respectively $yz+zy$, $xz+zx$ and $xy+yx$.
+
+For a nonzero covector $u=(u_1,u_2,u_3)$ the first contraction is
+\[
+ C(u)=\begin{pmatrix}0&u_3&u_2\\u_3&0&u_1\\u_2&u_1&0\end{pmatrix}.
+\]
+It kills $u^{\mathsf T}$ and has a nonzero principal minor of size two, so it has rank two and image $\ker u$. Suppose four terms $a_j\otimes b_j\otimes c_j$ suffice, padding with zeros if necessary. Any three of the $a_j$ must be independent: otherwise a nonzero $u$ kills those three and leaves rank at most one. In particular no term can be zero, since a zero term could be written with $a_j=0$.
+
+Fix $j$. For each pair of the other three first vectors take a nonzero covector killing that pair. The two remaining products must give a rank-two matrix, so their second vectors span its image. In particular $b_j$ lies in the plane spanned by the chosen pair, namely $\ker u$. The three pairwise planes of a basis intersect in zero, as seen in that basis's coordinates. This forces $b_j=0$, a contradiction.
+
+For powers, denote by $v_S$ the indicator vector of a nonempty subset $S$ of the three letters. These are all seven nonzero vectors. A sum $\sum_S c_S v_S^{\otimes3}$ takes the value $\sum_{S\supseteq T} c_S$ at a word whose set of letters is $T$. Every nonempty $T$ occurs. Start with the full set, then pairs, then singletons: the desired values $1,0,0$ at these three sizes force $c_S=1$ for every $S$ (at a singleton the three strict supersets contribute one modulo two). This both requires and supplies seven terms.
+\end{proof}
+
+\subsection{Equality without a full roots grid}
+If $a=1$ and $b_i\ge1$, distinct nodes of size $b_i+1$ with sum zero in each coordinate suffice. In the proof of Proposition~\ref{prop:grid}, when every tail count reaches its target, a positive surplus can only be one. The next moment vanishes by Lemma~\ref{lem:mom}. Thus the same upper formula applies with these new nodes. Over $\Q$ subtract the mean from $0,1,\ldots,b_i$ to obtain them. Over $\F_5$ take $\{1,4\}$ for $b_i=1$ and $\{0,1,4\}$ for $b_i=2$. This gives $2\cdot3^2=18$ and $2^3\cdot3=24$ for the two mixed examples. Yet $\F_5^\times$ has order four, so a cube root of unity has order dividing both three and four and must be one.
+
+The roots condition is therefore sufficient but not necessary for mixed tuples. Contrast Liu's uniform result \citep[Thm.\ 4.1]{Liu2026Permanent}: for $m\ge2$ letters of common multiplicity $q-1\ge1$, apart from $(m,q)=(2,2)$, attainment of $q^{m-1}$ by ordinary rank requires and is implied by $q$ distinct $q$th roots. In particular the absence of three such roots in $\F_2$ is consistent with Proposition~\ref{prop:five}. For $(3,3)$ over $\F_5$ all four nonzero elements are fourth roots, so Theorem~\ref{thm:main} gives both ranks four.
+
+\subsection{Why a nonzero diagonal coefficient does not suffice}
+The diagonal vanishes for $D_{1,1}$ over $\F_2$ and $D_{3,3}$ over $\F_5$, since $2$ and $20$ vanish there. Write $R_F^{\mathrm{poly}}$ for weighted Waring rank of formal polynomials. In any field, $d!\ne0$ suffices for the identification of Section~\ref{sec:upper}: by Lemma~\ref{lem:mult} every $M(c)$ in degree $d$ is then nonzero. Over $\F_5$, for example, $XY=4[(X+Y)^2-(X-Y)^2]$ and the matrix $D_{1,1}$ has rank two, so both weighted ranks are two. By contrast, for $p=\operatorname{char}(F)>0$, dividing the diagonal by the target coefficient alone gives only
+\[
+ p\nmid M(A)\quad\Longrightarrow\quad R_F^{\mathrm{poly}}(X^A)\le R_F^\sy(D_A).
+\]
+Other contents may still disappear.
+
+For instance, in $\F_3$ we have $M(3,3)=\binom63=20\equiv2\not\equiv0\pmod3$. Cubing is additive, so squaring the cubes gives
+\[
+ X^3Y^3=(X+Y)^6-(X+2Y)^6=2\bigl((X+Y)^6-X^6-Y^6\bigr).
+\]
+These give bounds two and three. A nonzero weighted sixth power has a pure term, so two is exact. In the $3\mid3$ flattening of $D_{3,3}$ choose a row word and a column word of each weight $0,1,2,3$, counting the second letter. Their weights must sum to three, so the resulting $4\times4$ submatrix is the anti-identity. Each unrestricted product flattens to a matrix of rank at most one. Thus
+\[
+ R_{\F_3}^{\mathrm{poly}}(X^3Y^3)=2<4\le R_{\F_3}(D_{3,3})\le R_{\F_3}^{\sy}(D_{3,3}).
+\]
+The Python verifier \texttt{verify\_all.py} checks the identities, rules out rank one by enumeration and checks the flattening submatrix. This is separate from the Lean proof.
+
+\section{Formalization and independent verification}\label{sec:lean}
+\subsection{The specification checked by Lean}
+The development uses Lean 4.37.0 \citep{deMouraUllrich2021Lean4}, with only \texttt{Init} and local imports; the dependency manifest has \texttt{packages = []}. The class \lean{MonomialRank.Field} supplies the commutative field laws, including $1\ne0$, with inverse totalized by $0^{-1}=0$ and cancellation guarded by nonvanishing. The general results are universe-polymorphic. There is no assumption of infinitude, characteristic zero or algebraic closure hidden in the lower bound.
+
+\paragraph{Coordinates and minima.}
+\lean{MonomialRank.Tensor} with arguments $F,k,m$ is the function space from words of length $k$ on $m$ letters to $F$. In the same namespace, \lean{pureTensor} takes a slot-indexed family of vectors, \lean{symPower} takes one vector, and \lean{monomialTensor} tests exact natural counts at every letter. The predicate \lean{HasTensorRank} asserts existence of a list of the specified length, not minimality. Each term permits separately chosen slot vectors, with no linear independence requirement. The predicate \lean{HasSymRank} includes a separate scalar for each repeated vector. At positive order \lean{hasTensorRank_of_hasSymRank} absorbs those scalars, and zero products permit padding.
+
+The function \lean{Mix.tensorRank} chooses a least witnessing length if one exists and returns zero otherwise. For $k>0$, \lean{Mix.rank_spec} proves that the chosen length works and is at most every witnessing length; coordinate products give existence. At $k=0$ a product is always one, so an unweighted list represents only the field image of its length. We do not use this numeric rank for order zero. The degree-zero cover, by contrast, uses a span with arbitrary coefficients.
+
+\paragraph{Logical form.}
+For $T=D_A$ write $O(r)$ and $S(r)$ for the two witnessing predicates, ordinary and symmetric. The formal predicate \lean{Mix.Exact} at $T,q$ is precisely
+\[
+ S(q)\ \land\ O(q)\ \land\ \bigl(\forall r,\ O(r)\Rightarrow q\le r\bigr).
+\]
+This implies symmetric minimality at positive order.
+
+The theorem \lean{Mix.general_monomial_rank_lower_bound} gives $B\le r$ from $a>0$ and $O(r)$. The theorem \lean{Mix.general_monomial_comon_equality} adds to positivity the pointwise inequalities $a\le b_i$ and \lean{Mix.Roots}, and concludes \lean{Mix.Exact} at $B$. The latter roots predicate asks for a family indexed by $i$ of $b_i+1$ pairwise distinct nodes satisfying the indicated power equation; no primitive generator is requested.
+
+In \lean{Mix.all_lists} the empty list branch is true without a rank assertion. For a head $a$ and tail $b$ the statement assumes $a>0$, gives the numeric lower bound, and under minimality and the roots hypothesis gives the numeric equality, exactness and $\forall r,\ S(r)\Rightarrow B\le r$. A one-letter list is not the empty branch.
+
+\subsection{Scope and size}
+The unit of the count below is a public theorem declaration, not a distinct discovery. Definitions, private support lemmas and test cases are not additional claims in the count. Figure~\ref{fig:lean-architecture-tcb} groups the modules by their role in the proof.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Audited source stratum & Public theorems & Source lines\\\midrule
+New general mixed-multiplicity proof &48&964\\
+Preserved order-six $3+3$ argument &26&393\\
+Inherited foundations and special cases &353&10,579\\\midrule
+Total &427&11,936\\\bottomrule
+\end{tabular}
+\end{center}
+The ten modules from \texttt{Basis} through \texttt{All} supply the general proof. The four from \texttt{Span} through \texttt{Cases} preserve independent order-six bounds. The remaining fourteen form the \texttt{MonomialRank} foundation, including field, tensor and interpolation machinery. Adding 44 private theorems, 182 named public definitions and 17 private definitions to the 427 public theorems gives 670 named declarations. Twelve anonymous typeclass instances are separate. Only the first row counts as new general-proof work.
+
+Other pure-\texttt{Init} formalizations by the author treat matrix multiplication, alternating tensors and exterior products \citep{Crick2026MatrixBoundaryBorderRank,Crick2026DualRankDichotomy,Crick2026ExteriorBorderRank}. None is an external dependency of this proof.
+
+
+% Requires in preamble: \usepackage{tikz,amsmath,amssymb}, \usetikzlibrary{arrows.meta}
+\begin{figure}[htbp]
+\centering
+\definecolor{okOrange}{HTML}{E69F00}\definecolor{okSky}{HTML}{56B4E9}\definecolor{okGreen}{HTML}{009E73}\definecolor{okYellow}{HTML}{F0E442}\definecolor{okBlue}{HTML}{0072B2}\definecolor{okRed}{HTML}{D55E00}\definecolor{okPurple}{HTML}{CC79A7}%
+\begin{tikzpicture}[
+  line join=round,
+  font=\sffamily\fontsize{6.6}{8.0}\selectfont,
+  sm/.style={inner sep=0pt, font=\sffamily\fontsize{5.9}{7.1}\selectfont},
+  ti/.style={inner sep=0pt, font=\sffamily\fontsize{5.15}{6.25}\selectfont},
+  pl/.style={inner sep=0pt, anchor=base west, font=\sffamily\fontsize{7.1}{8.5}\selectfont},
+  arr/.style={-{Stealth[length=3.1pt,width=2.1pt]}},
+  modg/.style={rectangle, rounded corners=1.5pt, draw=okGreen!75!black, fill=okGreen!12, line width=0.45pt, minimum height=13.5pt, inner xsep=3.2pt, font=\sffamily\fontsize{5.1}{6.1}\selectfont},
+  modo/.style={rectangle, rounded corners=1.5pt, draw=okOrange!80!black, fill=okOrange!14, line width=0.45pt, minimum height=13.5pt, inner xsep=3.2pt, font=\sffamily\fontsize{5.1}{6.1}\selectfont}
+]
+
+% =========================================================================
+% Panel (a): Pure-Init Lean 4.37.0 Module DAG & Anti-Inflation Split (0.00 .. 8.00)
+% =========================================================================
+\node[pl] at (0.0, 7.52) {\textbf{(a)}~Pure-\texttt{Init} Lean~4.37.0 DAG \& anti-inflation split ($427$ thms)};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (0.0, 0.0) rectangle (8.00, 7.30);
+
+% Top audit root (y: 6.32 .. 7.10)
+\fill[okPurple!10] (0.20, 6.32) rectangle (7.80, 7.10);
+\draw[okPurple!75!black, rounded corners=1.5pt, line width=0.55pt] (0.20, 6.32) rectangle (7.80, 7.10);
+\node[sm, text=okPurple!90!black] at (4.00, 6.88) {\textbf{\texttt{Audit.lean}} ($427/427$ \texttt{\#print axioms}) $\longleftarrow$ \textbf{\texttt{All.lean}} ($9$ thms)};
+\node[ti, text=black!80] at (4.00, 6.56) {Standard axioms only: \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} $\cdot$ \texttt{packages = []}};
+
+% Layer 1: New General Mixed-Multiplicity Proof (48 theorems, 964 lines, 10 modules) (y: 3.44 .. 5.96)
+\fill[okGreen!6] (0.20, 3.44) rectangle (7.48, 5.96);
+\draw[okGreen!70!black, rounded corners=1.5pt, line width=0.55pt] (0.20, 3.44) rectangle (7.48, 5.96);
+\node[sm, text=okGreen!85!black, anchor=west] at (0.34, 5.74) {\textbf{New General Core}: \textbf{48} public theorems ($964$ lines, $10$ modules)};
+
+% Row 1 of general chain: Basis -> Words -> Drop -> Step -> Lower (y = 3.92)
+\node[modg] (mBasis) at (1.02, 3.94) {\texttt{Basis} (4)};
+\node[modg] (mWords) at (2.44, 3.94) {\texttt{Words} (5)};
+\node[modg] (mDrop)  at (3.82, 3.94) {\texttt{Drop} (3)};
+\node[modg] (mStep)  at (5.14, 3.94) {\texttt{Step} (3)};
+\node[modg] (mLower) at (6.58, 3.94) {\texttt{Lower} (4)};
+
+\draw[arr, okGreen!80!black, line width=0.5pt] (mBasis) -- (mWords);
+\draw[arr, okGreen!80!black, line width=0.5pt] (mWords) -- (mDrop);
+\draw[arr, okGreen!80!black, line width=0.5pt] (mDrop)  -- (mStep);
+\draw[arr, okGreen!80!black, line width=0.5pt] (mStep)  -- (mLower);
+
+% Row 2 of general chain: Upper -> Numbers -> Polynomial -> Counts (y = 5.04)
+\node[modg] (mUpper)  at (6.58, 5.04) {\texttt{Upper} (3)};
+\node[modg] (mNum)    at (5.02, 5.04) {\texttt{Numbers} (7)};
+\node[modg] (mPoly)   at (3.24, 5.04) {\texttt{Polynomial} (6)};
+\node[modg] (mCounts) at (1.44, 5.04) {\texttt{Counts} (4)};
+
+\draw[arr, okGreen!80!black, line width=0.5pt] (mLower) -- (mUpper);
+\draw[arr, okGreen!80!black, line width=0.5pt] (mUpper) -- (mNum);
+\draw[arr, okGreen!80!black, line width=0.5pt] (mNum)   -- (mPoly);
+\draw[arr, okGreen!80!black, line width=0.5pt] (mPoly)  -- (mCounts);
+
+% Clean arrow from top of Layer 1 up to All/Audit (zero text crossing!)
+\draw[arr, okGreen!80!black, line width=0.6pt] (3.20, 5.96) -- (3.20, 6.32);
+\node[ti, text=okGreen!85!black, anchor=west] at (3.34, 6.14) {\texttt{Counts} $\to$ \texttt{All} (9)};
+
+% Layer 2: Preserved Order-6 3+3 Split Layer (26 theorems, 393 lines, 4 modules) (y: 1.82 .. 3.16)
+% Starts at x=0.64 to leave clean dedicated left channel for Foundation -> General Core arrow
+\fill[okOrange!7] (0.64, 1.82) rectangle (7.48, 3.16);
+\draw[okOrange!75!black, rounded corners=1.5pt, line width=0.5pt] (0.64, 1.82) rectangle (7.48, 3.16);
+\node[sm, text=okOrange!85!black, anchor=west] at (0.78, 2.94) {\textbf{Order-6 $3{+}3$ Split Layer}: \textbf{26} thms ($393$ lines, $4$ modules)};
+
+\node[modo] (mSpan)   at (1.52, 2.30) {\texttt{Span} (6)};
+\node[modo] (mDetect) at (3.16, 2.30) {\texttt{Detect} (4)};
+\node[modo] (mSix)    at (4.74, 2.30) {\texttt{Six} (4)};
+\node[modo] (mCases)  at (6.46, 2.30) {\texttt{Cases} (12)};
+
+\draw[arr, okOrange!80!black, line width=0.5pt] (mSpan)   -- (mDetect);
+\draw[arr, okOrange!80!black, line width=0.5pt] (mDetect) -- (mSix);
+\draw[arr, okOrange!80!black, line width=0.5pt] (mSix)    -- (mCases);
+
+% Dedicated right channel from Cases up to All/Audit
+\draw[arr, okOrange!75!black, line width=0.5pt, dashed] (7.48, 2.48) -- (7.68, 2.48) -- (7.68, 6.32);
+
+% Layer 3: Inherited MonomialRank Foundation (353 theorems, 10,579 lines, 14 modules) (y: 0.18 .. 1.54)
+\fill[okBlue!8] (0.20, 0.18) rectangle (7.80, 1.54);
+\draw[okBlue!75!black, rounded corners=1.5pt, line width=0.5pt] (0.20, 0.18) rectangle (7.80, 1.54);
+\node[sm, text=okBlue!90!black, anchor=west] at (0.34, 1.32) {\textbf{Inherited \texttt{MonomialRank/*}}: \textbf{353} thms ($10{,}579$ lines, $14$ mods)};
+\node[ti, anchor=west] at (0.34, 0.96) {\texttt{Field} ($146$), \texttt{Tensor} ($70$), \texttt{UpperAndUnmixed} ($29$), \texttt{SliceRanks} ($26$),};
+\node[ti, anchor=west] at (0.34, 0.66) {\texttt{FlatteningPlusTwo} ($17$), \texttt{InfiniteFamilies} ($14$), \texttt{Order6Branch1} ($12$),};
+\node[ti, anchor=west, text=black!75] at (0.34, 0.38) {\texttt{Witnesses} ($12$), \texttt{CubicQ123} ($10$), \texttt{LinAlgExtras} ($10$), others ($7$).};
+
+% Clean upward dependency arrows (no text crossing)
+\draw[arr, okBlue!75!black, line width=0.55pt] (0.42, 1.54) -- (0.42, 3.44);
+\draw[arr, okBlue!75!black, line width=0.55pt] (2.20, 1.54) -- (2.20, 1.82);
+
+% =========================================================================
+% Panel (b): Multi-Kernel Verification TCB & Scope Boundary (8.24 .. 16.00)
+% =========================================================================
+\node[pl] at (8.24, 7.52) {\textbf{(b)}~Multi-kernel TCB, fail-closed controls \& scope boundary};
+\draw[black!22, rounded corners=2pt, line width=0.4pt] (8.24, 0.0) rectangle (16.00, 7.30);
+
+% Block 1: Dual-ISA + Warning-Free + Independent Rust Kernel (y: 4.86 .. 7.10)
+\fill[okBlue!8] (8.44, 4.86) rectangle (15.80, 7.10);
+\draw[okBlue!75!black, rounded corners=1.5pt, line width=0.55pt] (8.44, 4.86) rectangle (15.80, 7.10);
+\node[sm, text=okBlue!90!black, anchor=west] at (8.58, 6.89) {\textbf{1. Independent Kernel Verification} (Lean~4.37.0, pure \texttt{Init})};
+\node[ti, anchor=west] at (8.58, 6.55) {$\bullet$ \textbf{Dual-ISA pre-polish} (\texttt{x86\_64} \& \texttt{aarch64}, \texttt{--fresh All}):};
+\node[ti, anchor=west, text=black!80] at (8.74, 6.28) {byte-identical digest \texttt{b6d20fbc...} ($427/427$ axioms, rc~$0$).};
+\node[ti, anchor=west] at (8.58, 5.94) {$\bullet$ \textbf{Public tree, both ISAs}: $0$ warnings, \texttt{--fresh All} passed.};
+\node[ti, anchor=west, text=black!80] at (8.74, 5.67) {Identical result \texttt{7ca88cc8...} and axiom audit \texttt{175a2be6...}.};
+\node[ti, anchor=west, text=okGreen!85!black] at (8.58, 5.33) {$\bullet$ \textbf{Rust \texttt{nanoda} 0.4.31} via \texttt{leanexport} (\texttt{x86\_64}, 43.83 MB):};
+\node[ti, anchor=west, text=black!80] at (8.74, 5.06) {\textbf{$4{,}166$ decls}, \textbf{$0$ type errors}, \texttt{unpermitted\_axiom\_hard\_error}.};
+
+% Block 2: Fail-Closed Mutation & Negative Controls (y: 2.66 .. 4.68)
+\fill[okGreen!7] (8.44, 2.66) rectangle (15.80, 4.68);
+\draw[okGreen!70!black, rounded corners=1.5pt, line width=0.5pt] (8.44, 2.66) rectangle (15.80, 4.68);
+\node[sm, text=okGreen!85!black, anchor=west] at (8.58, 4.47) {\textbf{2. Paired Proof Attempts and Negative Controls}};
+\node[ti, anchor=west] at (8.58, 4.13) {$\bullet$ \textbf{12 paired proofs accepted}; 12 altered attempts rejected};
+\node[ti, anchor=west, text=black!80] at (8.74, 3.86) {(M03 and M08 have true goals); 8 source mutants rejected.};
+\node[ti, anchor=west] at (8.58, 3.52) {$\bullet$ \textbf{Kernel tamper controls}: planted-\texttt{False} (\texttt{skipKernelTC})};
+\node[ti, anchor=west, text=black!80] at (8.74, 3.25) {\& corrupted \texttt{.olean} refused by \texttt{leanchecker} in \texttt{verify.py}.};
+\node[ti, anchor=west] at (8.58, 2.89) {$\bullet$ Python: 20 single-fault $+$ 12 algebraic/combinatorial $=32/32$.};
+
+% Block 3: Kernel-Mechanized vs Written / External Scope Boundary (y: 0.18 .. 2.48)
+\fill[okOrange!8] (8.44, 0.18) rectangle (15.80, 2.48);
+\draw[okOrange!75!black, rounded corners=1.5pt, line width=0.5pt] (8.44, 0.18) rectangle (15.80, 2.48);
+\node[sm, text=okOrange!85!black, anchor=west] at (8.58, 2.27) {\textbf{3. Explicit Kernel-Mechanized vs.\ Written Boundary}};
+\node[ti, anchor=west, text=okBlue!90!black] at (8.58, 1.94) {\textbf{Kernel-proved (Lean~4.37.0):} \texttt{Mix.truncation}, all-degree LB};
+\node[ti, anchor=west, text=black!80] at (8.74, 1.67) {\texttt{Mix.cascade}, full-order $k{=}d$ equality \texttt{all\_lists}, \texttt{nonvanishing}.};
+\node[ti, anchor=west, text=okRed!85!black] at (8.58, 1.32) {\textbf{Written + checked (not kernel):} Sec.~5 intermediate $k{<}d$ UB};
+\node[ti, anchor=west, text=black!80] at (8.74, 1.05) {$r_k{=}N_k$ ($14$ finite-field grids); external $\mathbb{C}$ specialization ($\exp$).};
+\node[ti, anchor=west, text=black!75] at (8.58, 0.68) {\textbf{Out of scope:} general symmetric tensors (Comon false),};
+\node[ti, anchor=west, text=black!75] at (8.74, 0.41) {border rank, positive-char tensor--poly equality, $k{=}0$ rank.};
+
+\end{tikzpicture}
+\caption{\textbf{Pure-\texttt{Init} Lean~4.37.0 package architecture, anti-inflation theorem inventory, and trusted computing base.}
+\textbf{(a)}~Dependency DAG of the $28$ compiled library modules plus \texttt{Audit.lean}, separating the $48$ public theorem declarations in the new layer ($964$ lines in \texttt{Basis}--\texttt{All}) from the $26$ preserved order-$6$ $3{+}3$ theorems ($393$ lines) and $353$ inherited foundation theorems ($10{,}579$ lines), totaling $427$ audited public theorems.
+\textbf{(b)}~Both architectures passed \texttt{--fresh All} before and after warning removal. On \texttt{x86\_64}, Rust \texttt{nanoda}~0.4.31 checked all $4{,}166$ exported declarations with no errors. The Lean probes test proof sensitivity. The Python controls comprise 20 single-fault and 12 algebraic/combinatorial checks ($32/32$).}
+\label{fig:lean-architecture-tcb}
+\end{figure}
+
+
+The kernel proves the coefficient calculation and characteristic-zero nonvanishing, not a construction of $\C$, its exponential function or a general theory of polynomial Waring rank. Passage to an algebraically closed field, absorption of weights by $d$th roots and the isomorphism of forms with symmetric tensors are mathematical specializations in Section~\ref{sec:upper}. The finite-field arguments in Section~\ref{sec:fields} are written proofs; precise mechanized examples are listed in Appendix~\ref{app:map}.
+
+\subsection{Replay and falsification checks}
+\paragraph{Reference sources.}
+Clean builds and \texttt{leanchecker --fresh All} replays on \texttt{x86\_64} and \texttt{aarch64} agreed on the deterministic evidence before warning cleanup (SHA-256 prefix \texttt{b6d20fbc}, excluding timings, memory and platform details). The root \texttt{All} includes 28 modules counting itself. For all 427 public theorems the dependencies reported by \texttt{\#print axioms} were subsets of
+\[
+ \{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\}.
+\]
+No unproved placeholders, added axioms or native decision shortcuts were used.
+
+\paragraph{Public sources.}
+Four tactic-body edits removed five warnings; ten comment edits changed no code. No theorem type changed. The package adds a minimal Lake configuration and extends \texttt{Audit.lean} to all 427 public theorems. Both read-only replays of \texttt{verify.py --with-lean} used the same Lean tree (\lean{sources_sha256_of_sums} prefix \texttt{59a43f75}). Both passed \mbox{\texttt{lake --wfail build All Audit}} and \texttt{leanchecker --fresh All}. The result and axiom digests agree bit for bit (SHA-256 prefixes below). Timings are excluded.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Platform & Seconds & Warnings & Axioms ($427/427$) & Result\\\midrule
+\texttt{x86\_64} & 704.3 & 0 & \texttt{175a2be6} & \texttt{7ca88cc8}\\
+\texttt{aarch64} & 227.4 & 0 & \texttt{175a2be6} & \texttt{7ca88cc8}\\\bottomrule
+\end{tabular}\end{center}
+
+\paragraph{Second kernel.}
+On \texttt{x86\_64}, starting from the 427 public roots, \texttt{leanexport} produced 43,829,422 bytes in 873,192 lines (SHA-256 prefix \texttt{0abacfea}). The independent Rust checker \texttt{nanoda}~0.4.31 checked 4,166 exported declarations with zero type errors, rejecting unpermitted axioms by configuration. This larger count includes dependencies. For another approach to independent typechecking see Lean4Lean \citep{Carneiro2024Lean4Lean}; it was not the checker used here.
+
+\paragraph{Packaged checks.}
+Both runs accepted 12 paired proofs and rejected 12 altered proof attempts and eight source mutants. Rejection does not refute the goal. In M03, permuting $(3,1,2)$ gives a lower bound of 12, although the supplied argument gives only six. In M08 the empty product has rank one, but the proof demands positive order. Separately, the packaged \texttt{verify\_all.py} passed $20$ single-fault and $12$ algebraic/combinatorial controls ($32/32$). One substitutes eight for the complex cactus rank six of $(1,2,3)$ in the input to the mathematical checker. Python control revisions are outside the Lean result digest.
+
+\paragraph{Earlier proof-development checks.}
+Separately, the original 153 paired controls comprised 45 closed Lean propositions, eight interface checks and 100 finite Python checks. Of these, 12 closed propositions, all eight interface comparisons and 96 finite checks exercised a proof mechanism or interface; the other 37 were elementary sanity checks. The finite checks included altered slot factors, removal of permutation rows, illegitimate prefix products and collisions of interpolation nodes. A rejected interface type is not a mutation of an internal proof.
+
+A separate set of 13 checks therefore included seven derived consequences, five rejected Lean changes and one rejected alteration to the axiom report. The derived cases gave lower bounds $12,12,24,36$ for $(1,2,3),(2,2,3),(2,3,5),(1,2,2,3)$ respectively, the non-minimum bound six for $(3,1,2)$, exact rank one for $(5)$ and a zero diagonal coefficient for $(3,3)$ over $\F_5$. The changes requested $B+1$ in place of $B$, dropped head positivity, weakened minimality to $a\le b_i+1$, removed node distinctness, or demanded thirteen for $(1,2,3)$. They failed at type or arithmetic obligations, not during parsing. A fictitious additional axiom was rejected by the report checker. Such rejections test sensitivity of the particular proof and checking procedure; a failed proof attempt alone would not refute a mathematical assertion.
+
+\appendix
+\section{Reading the formal proof}\label{app:map}
+These correspondences use the namespace \lean{Mix} unless otherwise indicated. They identify logical steps rather than matching each line of the exposition to a tactic.
+\begin{center}\small
+\begin{tabular}{@{}L{.37\linewidth}L{.59\linewidth}@{}}
+\toprule
+Declarations & Role\\\midrule
+\lean{valid}, \lean{Cover}, \lean{Active}, \lean{fill}, \lean{slice} & Pointwise caps, covers by products, marked prefixes, extension and the support restriction for unsaturated slices.\\[3pt]
+\lean{rep}, \lean{free}, \lean{erase}, \lean{basis}, \lean{unique} & Supported coefficients and independence, deletion keeping both spans, and uniqueness on the retained indices.\\[3pt]
+\lean{cut}, \lean{price}, \lean{recurrence} & Vanishing of indicator coefficients, counting outside the selected set, and existence of a smaller cover.\\[3pt]
+\lean{boxes}, \lean{h}, \lean{rk}, \lean{truncation} & Enumeration of valid histograms without repeats, their count, the minimum over covers, and~\eqref{eq:trunc}.\\[3pt]
+\lean{pack}, \lean{cascade}, \lean{rigid} & Injection from a box layer (only this direction is needed), strong induction for any cover, and uniqueness at full weight.\\[3pt]
+\lean{upper}, \lean{close}, \lean{rank_list}, \lean{equality_list} & Grid power witnesses, joining any matching power list to the lower bound, and the two positive-head list statements.\\[3pt]
+\lean{poly}, \lean{factorial}, \lean{diagonal}, \lean{nonvanishing} & Coefficient extraction, integer counting, the field-valued diagonal formula, and nonzero scale in characteristic zero.\\\bottomrule
+\end{tabular}
+\end{center}
+
+The declarations \lean{Mix.one_one_two_two_five} and \lean{Mix.four_ones_two_five} certify the two mixed rows over $\F_5$. The pair \lean{Mix.four_roots}, \lean{Mix.three_three} supplies the nodes and equality for $(3,3)$. The declaration \lean{Mix.binary_trap} concerns the diagonal coefficient of $(1,1)$ over $\F_2$, not the rank table. The rational head-one theorem is \lean{Mix.rational_head_one}. The parallel order-six bounds are \lean{Cases.D1122.rank} and \lean{Cases.D11112.rank}.
+
+\clearpage
+\section{Reproducing the kernel check}\label{app:run}
+The v1.0.0 source accompanies the archival Zenodo release. The public repository is
+\begin{center}\small
+\url{https://github.com/Keven-Crick/general-monomial-comon-theorem-lean4}
+\end{center}
+The license is Apache-2.0. In the reproduction directory containing \texttt{SHA256SUMS}, use Python~3.11 or later. After checking file hashes, run the two Python commands. The first uses only the standard library; the second also requires the pinned Lean~4.37.0 toolchain.
+\begin{verbatim}
+sha256sum --check --strict SHA256SUMS
+python3 -I -B verify_all.py
+python3 -I -B verify.py --with-lean
+\end{verbatim}
+The verifiers return \texttt{0} on success, \texttt{1} for an integrity, hygiene, mathematical or control failure, and \texttt{2} for missing required files, invalid invocation, or an unavailable required toolchain or output directory. The recorded export and second-kernel check are separate from these commands. For direct kernel replay in a writable copy of \texttt{lean/}, run
+\begin{verbatim}
+lake --wfail build All Audit
+lake env leanchecker -v --fresh All
+\end{verbatim}
+For statement inspection, import \texttt{All} in a separate Lean file and use, for example,
+\begin{verbatim}
+#print Mix.Exact
+#check Mix.all_lists
+#print axioms Mix.general_monomial_rank_lower_bound
+#print axioms Mix.general_monomial_comon_equality
+\end{verbatim}
+These two axiom queries are illustrative; the count in Section~\ref{sec:lean} refers to inspection of the complete public theorem inventory. Replay checks the compiled declarations against the kernel. It does not check the interpretation of the encoded tensors, the literature comparison or the written extension.
+
+\clearpage
+\section{Reproduction manifest}\label{app:manifest}
+{\small Version DOI: \href{https://doi.org/10.5281/zenodo.25774612}{10.5281/zenodo.25774612}\quad Concept DOI: \href{https://doi.org/10.5281/zenodo.25774611}{10.5281/zenodo.25774611}\par}
+The 41 paths below are relative to \texttt{repro/}. Each abbreviation gives the first and last eight digits of a SHA-256 hash. Verify against the full hashes in \texttt{repro/SHA256SUMS}, which excludes itself.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+File & Bytes & SHA-256 (ends)\\\midrule
+\lean{ATTRIBUTION.md} & 8,977 & \texttt{d4ee1319..ea49cfca}\\
+\lean{LICENSE} & 11,393 & \texttt{440caf3e..30c77a22}\\
+\lean{README.md} & 8,438 & \texttt{07780bff..7246ca72}\\
+\lean{expected_output.json} & 6,543 & \texttt{8d2a1336..afd5c969}\\
+\lean{lean/All.lean} & 2,497 & \texttt{20d90f37..ea6b5f3f}\\
+\lean{lean/Audit.lean} & 18,385 & \texttt{4fb3e5f4..5777533e}\\
+\lean{lean/Basis.lean} & 4,822 & \texttt{40b8ccae..7a2d77db}\\
+\lean{lean/Cases.lean} & 11,218 & \texttt{bce268fb..ad5c7d6a}\\
+\lean{lean/Counts.lean} & 4,021 & \texttt{090bff59..2edc0298}\\
+\lean{lean/Detect.lean} & 4,414 & \texttt{aaf32f08..ddd6cb7a}\\
+\lean{lean/Drop.lean} & 6,638 & \texttt{b5dc029d..0d966a85}\\
+\lean{lean/Lower.lean} & 3,331 & \texttt{f538cff8..589aaf27}\\
+\lean{lean/MonomialRank.lean} & 420 & \texttt{7387d0fd..8ff42fb3}\\
+\lean{lean/MonomialRank/CubicQ123.lean} & 37,307 & \texttt{9287c5e3..8031ade1}\\
+\lean{lean/MonomialRank/Field.lean} & 69,066 & \texttt{982f7e8a..703817c0}\\
+\lean{lean/MonomialRank/FlatteningPlusTwo.lean} & 38,213 & \texttt{8539e8f5..0d3d176a}\\
+\lean{lean/MonomialRank/InfiniteFamilies.lean} & 39,032 & \texttt{92071839..7c1c0c7c}\\
+\lean{lean/MonomialRank/LinAlgExtras.lean} & 10,329 & \texttt{db17ae04..d7ec23d0}\\
+\lean{lean/MonomialRank/Order5Exact.lean} & 59,575 & \texttt{04bfccee..56e02a02}\\
+\lean{lean/MonomialRank/Order6Branch1.lean} & 41,682 & \texttt{77d62b25..41d6c1a9}\\
+\lean{lean/MonomialRank/Order6Branch2.lean} & 75,544 & \texttt{9b0d3ca1..15b0a66e}\\
+\lean{lean/MonomialRank/Order6Exact.lean} & 19,110 & \texttt{41c440dc..658cfb78}\\
+\lean{lean/MonomialRank/SliceRanks.lean} & 77,857 & \texttt{1d396328..0edf15c2}\\
+\lean{lean/MonomialRank/Tensor.lean} & 62,651 & \texttt{9a79170b..6de3823e}\\
+\lean{lean/MonomialRank/UpperAndUnmixed.lean} & 62,640 & \texttt{dd6141c9..78229135}\\
+\lean{lean/MonomialRank/Witnesses.lean} & 17,476 & \texttt{a1ecfcab..ce191275}\\
+\lean{lean/Numbers.lean} & 4,964 & \texttt{ef692d37..666efc25}\\
+\lean{lean/Polynomial.lean} & 5,047 & \texttt{327eb21d..6f4f3735}\\
+\lean{lean/Six.lean} & 4,174 & \texttt{35fa0549..7a3403e8}\\
+\lean{lean/Span.lean} & 4,204 & \texttt{f5c31006..36b64ebc}\\
+\lean{lean/Step.lean} & 3,685 & \texttt{2294affb..6e15e3d9}\\
+\lean{lean/Upper.lean} & 3,441 & \texttt{7367d8c9..aac5c446}\\
+\lean{lean/Words.lean} & 4,977 & \texttt{d669e05a..e9bddb2b}\\
+\lean{lean/lake-manifest.json} & 93 & \texttt{bba5bf67..56e252d2}\\
+\lean{lean/lakefile.toml} & 595 & \texttt{234bf13e..00991a39}\\
+\lean{lean/lean-toolchain} & 25 & \texttt{32041a81..5166341e}\\
+\lean{lean_mutants.json} & 11,954 & \texttt{ca351166..fc254a2c}\\
+\lean{lean_verification_receipt.json} & 41,628 & \texttt{5776b320..8ab00926}\\
+\lean{source_edits.json} & 15,518 & \texttt{b63497b5..21237f5b}\\
+\lean{verify.py} & 19,296 & \texttt{e03512c2..44e153d9}\\
+\lean{verify_all.py} & 53,334 & \texttt{73b5b41f..abb8481d}\\
+\midrule
+Listed files (41) & 874,514 & \\
+Manifest itself & 3,638 & \\
+Directory total & 878,152 & \\\bottomrule
+\end{tabular*}
+\end{center}
+\clearpage
+
+\bibliographystyle{plainnat}
+{\small\raggedright\interlinepenalty=10000\bibliography{references}}
+\end{document}

@@ -1,0 +1,1898 @@
+{
+ "disposition": "VERIFIED",
+ "verdict": "PASS",
+ "exit_code": 0,
+ "complete": true,
+ "status": "complete",
+ "missing": [],
+ "about": "Complete Lean 4.37.0 verification receipt for general-monomial-comon-theorem-lean4 (427/427 public theorems audited in Audit.lean: 48 public theorems in the new general layer in Basis..All + 26 preserved order-6 3+3 split theorems in Span..Cases + 353 inherited MonomialRank/* foundation theorems, plus 44 private theorems, 182 named public definitions (+ 12 anonymous instances), and 17 private definitions = 670 total named declarations across 28 compiled modules). Settled Dual-ISA (x86_64 and aarch64) replays verified the pre-polish reference archive (df88a50c...) with byte-identical cross-ISA digest b6d20fbc... (passing clean build of all 28 modules, 427/427 standard axioms, and leanchecker -v --fresh All). Public-tree polish eliminated all 5 compiler warnings via 4 tactic-body lines (0 theorem-type changes), scrubbed 10 comment-only internal labels in MonomialRank/*.lean, expanded Audit.lean to 427/427 #print axioms, and added minimal zero-dependency lakefile.toml (packages = []). The exact warning-free public Lean tree passed verify.py --with-lean on both architectures (digest 7ca88cc8..., axiom table 175a2be6...). The separate leanexport and nanoda results below are for x86_64 only.",
+ "lean": "4.37.0",
+ "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+ "toolchain": "leanprover/lean4:v4.37.0",
+ "dependencies": [],
+ "anti_inflation_theorem_split": {
+  "new_general_mix_theorems": 48,
+  "new_general_mix_lines": 964,
+  "order6_split_cases_theorems": 26,
+  "order6_split_cases_lines": 393,
+  "inherited_monomial_rank_theorems": 353,
+  "inherited_monomial_rank_lines": 10579
+ },
+ "total_theorems": 427,
+ "private_theorems": 44,
+ "total_theorems_incl_private": 471,
+ "public_definitions": 182,
+ "anonymous_instances": 12,
+ "private_definitions": 17,
+ "total_named_declarations": 670,
+ "audited_count": 427,
+ "in_audit_lean": 427,
+ "not_in_audit_lean": [],
+ "standard_axioms_used": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "nonstandard_axioms": [],
+ "forbidden_tokens_in_code": [],
+ "leanchecker_mode": "fresh All on both architectures, before and after warning removal",
+ "leanchecker_fresh_pass": true,
+ "settled_prescrub_dual_isa_runs": [
+  {
+   "isa": "x86_64",
+   "scope": "settled pre-polish reference archive (df88a50c...)",
+   "date": "2026-12-29",
+   "verdict": "PASS",
+   "complete": true,
+   "archive_sha256": "df88a50c45c16a8f7b43493c6066009c63e427214b79f341072a81312527c979",
+   "manifest_sha256": "06bb567692aaf4b7c57afd551ec1a36114ef59db99bd0a7b7255bf8060652ecb",
+   "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "theorems_audited": 427,
+   "warning_count_before_polish": 5,
+   "leanchecker_fresh_all_pass": true,
+   "paired_controls": {
+    "lean_closed_twins": 45,
+    "lean_interface_twins": 8,
+    "python_finite_twins": 100,
+    "total": 153
+   },
+   "hostile_checks_count": 13,
+   "cross_isa_digest": "b6d20fbc87340af47bca2169013102a1717cba6c434133e8c46f947425415f7f",
+   "peak_rss_kib": 655048,
+   "timings_s": {
+    "build_total": 444.71,
+    "axioms_audit": 0.21,
+    "leanchecker_fresh": 219.786
+   }
+  },
+  {
+   "isa": "aarch64",
+   "scope": "settled pre-polish reference archive (df88a50c...)",
+   "date": "2026-12-29",
+   "verdict": "PASS",
+   "complete": true,
+   "archive_sha256": "df88a50c45c16a8f7b43493c6066009c63e427214b79f341072a81312527c979",
+   "manifest_sha256": "06bb567692aaf4b7c57afd551ec1a36114ef59db99bd0a7b7255bf8060652ecb",
+   "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+   "theorems_audited": 427,
+   "warning_count_before_polish": 5,
+   "leanchecker_fresh_all_pass": true,
+   "paired_controls": {
+    "lean_closed_twins": 45,
+    "lean_interface_twins": 8,
+    "python_finite_twins": 100,
+    "total": 153
+   },
+   "hostile_checks_count": 13,
+   "cross_isa_digest": "b6d20fbc87340af47bca2169013102a1717cba6c434133e8c46f947425415f7f",
+   "peak_rss_kib": 787608,
+   "timings_s": {
+    "build_total": 156.047,
+    "axioms_audit": 0.847,
+    "leanchecker_fresh": 93.763
+   }
+  }
+ ],
+ "warning_free_public_tree_check": {
+  "isa": "x86_64",
+  "date": "2026-12-30",
+  "qualification": "Additional x86_64 build, --fresh All replay, leanexport and independent Rust nanoda check; both public-tree replays are recorded in replay_of_these_files.",
+  "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "sources_sha256_of_sums": "59a43f752332abb2a126b59655d1da65a63653260dc442ce3bc1b2f7ece87ac2",
+  "build_command": "lake --wfail build All Audit",
+  "build_warnings": 0,
+  "build_wall_s": 108.799,
+  "axioms_count": 427,
+  "axioms_sha256": "175a2be68376d4cc6b7f64790cd2f4ee291cf9d791adea62a241acc961d9cd2a",
+  "axioms_match_prescrub_dual_isa": true,
+  "axioms_wall_s": 0.282,
+  "leanchecker_fresh_all_wall_s": 163.194,
+  "leanchecker_audit_wall_s": 0.57,
+  "leanexport": {
+   "command": "lake env leanexport All -- <427 public theorems>",
+   "exported_roots": 427,
+   "bytes": 43829422,
+   "lines": 873192,
+   "sha256": "0abacfea0cb7f28c4382d14c1ea4a6db670adfc50c0d877f1eadf2bc9bc72ff6",
+   "wall_s": 4.07
+  },
+  "second_kernel": {
+   "name": "nanoda",
+   "version": "0.4.31",
+   "isa": "x86_64",
+   "unpermitted_axiom_hard_error": true,
+   "type_errors": 0,
+   "declarations": 4166,
+   "wall_s": 22.435,
+   "axioms_permitted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ },
+ "replay_of_these_files": {
+  "program": "verify.py --with-lean (offline, 0555/0444 read-only tree from /)",
+  "status": "complete",
+  "missing": [],
+  "runs": [
+   {
+    "isa": "x86_64",
+    "qualification": "Warning-free public-tree replay (0555/0444 from /)",
+    "date": "2026-12-30",
+    "verdict": "PASS",
+    "exit_code": 0,
+    "files": "exact read-only files of lean/ (0555/0444)",
+    "sources_sha256_of_sums": "59a43f752332abb2a126b59655d1da65a63653260dc442ce3bc1b2f7ece87ac2",
+    "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "theorems_audited": 427,
+    "axioms_sha256": "175a2be68376d4cc6b7f64790cd2f4ee291cf9d791adea62a241acc961d9cd2a",
+    "leanchecker_fresh_pass": true,
+    "planted_false_refused": true,
+    "corrupted_olean_refused": true,
+    "twins_accepted": "12/12",
+    "mutants_refused": "20/20",
+    "verify_all_controls_refused": "32/32",
+    "digest": "7ca88cc82688f2084455b6d4848a00ee0ffc0c86c3f918822f660121b4f81922",
+    "seconds": {
+     "build": 355.72,
+     "axioms": 0.998,
+     "leanchecker_fresh": 301.857,
+     "planted_control": 0.787,
+     "corrupt_olean_control": 0.443,
+     "mutants": 30.82
+    },
+    "total_s": 704.348,
+    "platform": "x86_64-linux",
+    "build_warnings": 0,
+    "build_command": "lake --wfail build All Audit",
+    "leanchecker": "lake env leanchecker -v --fresh All"
+   },
+   {
+    "isa": "aarch64",
+    "qualification": "Warning-free public-tree replay (0555/0444 from /)",
+    "date": "2026-12-30",
+    "verdict": "PASS",
+    "exit_code": 0,
+    "files": "exact read-only files of lean/ (0555/0444)",
+    "sources_sha256_of_sums": "59a43f752332abb2a126b59655d1da65a63653260dc442ce3bc1b2f7ece87ac2",
+    "lean_version": "Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+    "theorems_audited": 427,
+    "axioms_sha256": "175a2be68376d4cc6b7f64790cd2f4ee291cf9d791adea62a241acc961d9cd2a",
+    "leanchecker_fresh_pass": true,
+    "planted_false_refused": true,
+    "corrupted_olean_refused": true,
+    "twins_accepted": "12/12",
+    "mutants_refused": "20/20",
+    "verify_all_controls_refused": "32/32",
+    "digest": "7ca88cc82688f2084455b6d4848a00ee0ffc0c86c3f918822f660121b4f81922",
+    "seconds": {
+     "build": 100.371,
+     "axioms": 0.776,
+     "leanchecker_fresh": 82.11,
+     "planted_control": 3.72,
+     "corrupt_olean_control": 1.013,
+     "mutants": 25.728
+    },
+    "total_s": 227.449,
+    "platform": "aarch64-linux",
+    "build_warnings": 0,
+    "build_command": "lake --wfail build All Audit",
+    "leanchecker": "lake env leanchecker -v --fresh All"
+   }
+  ],
+  "scope": "Matching Lean sources, expected_output.json, lean_mutants.json and verify.py. The digest does not cover documentation, the receipt itself or Python control revisions in verify_all.py. Counts in these runs refer to the controls at replay time."
+ },
+ "axioms": {
+  "Cases.D111111.five": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Cases.D111111.rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Cases.D111111.rational": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Cases.D11112.five": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Cases.D11112.rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Cases.D11112.rational": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Cases.D1113.five": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Cases.D1113.rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Cases.D1113.rational": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Cases.D1122.five": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Cases.D1122.rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Cases.D1122.rational": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.agree": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.all_lists": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.basis": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.binary_trap": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.boxes": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.cascade": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.castTotal": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.change_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.choosePart": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.close": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.collect": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.cut": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.diagonal": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.enum": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.equality_list": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.erase": [
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.exists_cover": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.factorial": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.fill": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.finite": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.four_ones_two_Q": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.four_ones_two_five": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.four_roots": [
+   "propext"
+  ],
+  "Mix.general_monomial_comon_equality": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.general_monomial_rank_lower_bound": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.lin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.minimal": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.nonvanishing": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.one_one_two_two_Q": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.one_one_two_two_five": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.pack": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.price": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.productCat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.rank_list": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.rank_spec": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.rational_head_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.recurrence": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.rigid": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.select": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.slice": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.small": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.three_three": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.times": [
+   "propext"
+  ],
+  "Mix.truncation": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.unique": [
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.upper": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.word": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Mix.zeroTotal": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Field.add_left_cancel": [],
+  "MonomialRank.Field.add_neg_cancel": [],
+  "MonomialRank.Field.add_right_cancel": [],
+  "MonomialRank.Field.add_self_eq_zero_of_charEqTwo": [
+   "propext"
+  ],
+  "MonomialRank.Field.add_sub_cancel": [],
+  "MonomialRank.Field.add_zero": [],
+  "MonomialRank.Field.charGt_mono": [],
+  "MonomialRank.Field.charGt_of_charZero": [],
+  "MonomialRank.Field.charNeTwo_of_charGt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Field.charNeTwo_of_charZero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Field.eq_of_sub_eq_zero": [],
+  "MonomialRank.Field.inv_mul_cancel": [],
+  "MonomialRank.Field.inv_ne_zero": [],
+  "MonomialRank.Field.inv_zero": [],
+  "MonomialRank.Field.mul_eq_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Field.mul_inv_cancel": [],
+  "MonomialRank.Field.mul_left_cancel": [],
+  "MonomialRank.Field.mul_ne_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Field.mul_neg": [],
+  "MonomialRank.Field.mul_one": [],
+  "MonomialRank.Field.mul_right_cancel": [],
+  "MonomialRank.Field.mul_sub": [],
+  "MonomialRank.Field.mul_zero": [],
+  "MonomialRank.Field.neg_add": [],
+  "MonomialRank.Field.neg_add_cancel": [],
+  "MonomialRank.Field.neg_eq_self_of_charEqTwo": [
+   "propext"
+  ],
+  "MonomialRank.Field.neg_eq_zero_iff": [],
+  "MonomialRank.Field.neg_mul": [],
+  "MonomialRank.Field.neg_mul_neg": [],
+  "MonomialRank.Field.neg_neg": [],
+  "MonomialRank.Field.neg_sub": [],
+  "MonomialRank.Field.neg_unique": [],
+  "MonomialRank.Field.neg_zero": [],
+  "MonomialRank.Field.ofInt_add": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Field.ofInt_mul": [
+   "propext"
+  ],
+  "MonomialRank.Field.ofInt_ne_zero_of_charGt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Field.ofInt_neg": [],
+  "MonomialRank.Field.ofInt_ofNat": [],
+  "MonomialRank.Field.ofInt_one": [],
+  "MonomialRank.Field.ofInt_sub": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Field.ofInt_two": [
+   "propext"
+  ],
+  "MonomialRank.Field.ofInt_zero": [],
+  "MonomialRank.Field.ofNat_add": [],
+  "MonomialRank.Field.ofNat_mul": [],
+  "MonomialRank.Field.ofNat_one": [],
+  "MonomialRank.Field.ofNat_two": [
+   "propext"
+  ],
+  "MonomialRank.Field.ofNat_zero": [],
+  "MonomialRank.Field.one_mul": [],
+  "MonomialRank.Field.one_ne_zero": [],
+  "MonomialRank.Field.pow_add": [],
+  "MonomialRank.Field.pow_mul_base": [],
+  "MonomialRank.Field.pow_ne_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Field.pow_one": [],
+  "MonomialRank.Field.pow_one_base": [],
+  "MonomialRank.Field.pow_succ": [],
+  "MonomialRank.Field.pow_zero": [],
+  "MonomialRank.Field.pow_zero_base": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Field.right_distrib": [],
+  "MonomialRank.Field.signPow_add": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Field.signPow_eq_of_mod2": [],
+  "MonomialRank.Field.signPow_mul_self": [
+   "propext"
+  ],
+  "MonomialRank.Field.signPow_ne_zero": [
+   "propext"
+  ],
+  "MonomialRank.Field.signPow_succ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Field.signPow_zero": [],
+  "MonomialRank.Field.sub_add_cancel": [],
+  "MonomialRank.Field.sub_eq_add_of_charEqTwo": [
+   "propext"
+  ],
+  "MonomialRank.Field.sub_eq_zero_of_eq": [],
+  "MonomialRank.Field.sub_mul": [],
+  "MonomialRank.Field.sub_self": [],
+  "MonomialRank.Field.sub_zero": [],
+  "MonomialRank.Field.two_mul_eq_add": [
+   "propext"
+  ],
+  "MonomialRank.Field.zero_add": [],
+  "MonomialRank.Field.zero_mul": [],
+  "MonomialRank.Field.zero_sub": [],
+  "MonomialRank.GF3.charGt_two": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.GF3.ofNat_three": [
+   "Classical.choice",
+   "propext"
+  ],
+  "MonomialRank.GF5.charGt_four": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.GF5.ofNat_five": [],
+  "MonomialRank.HQ123_dot_right": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Q123v_shift_h13": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Q123v_shift_h2": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.Q123v_taylor": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.QRat.charNeTwo": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.QRat.charZero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.QRat.ofNat_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.QRat.rawAdd_resp": [
+   "Classical.choice",
+   "propext"
+  ],
+  "MonomialRank.QRat.rawInv_resp": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.QRat.rawInv_spec": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.QRat.rawMul_resp": [
+   "Classical.choice",
+   "propext"
+  ],
+  "MonomialRank.QRat.rawNeg_resp": [
+   "propext"
+  ],
+  "MonomialRank.antidiag_mat_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.basis_idx_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.binaryFam_one_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.binaryFam_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.binary_monomial_exact_rank_qrat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.binary_monomial_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.capNonAnn": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_add_compl": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_bij": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_congr": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_enum": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_eq_singleton": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_false": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_ge5_of_4basis_1rem": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_ge6_of_4basis_2rem": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_inBasis": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_mono": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_nonbasis_sub2": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_nonbasis_sub3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_or_disj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_or_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_pos_of_exists": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_split_idx": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_split_idx_of_true": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_succ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_true": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.cardFin_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.choose_eq_zero_of_lt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.choose_mul_fact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.choose_one_right": [],
+  "MonomialRank.choose_self": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.choose_succ_succ": [],
+  "MonomialRank.choose_symm": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.choose_zero_right": [],
+  "MonomialRank.choose_zero_succ": [],
+  "MonomialRank.comon_monomials_qrat_summary": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.consExp_succ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.consExp_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.consFin_succ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.consFin_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.contract01_D123": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.contract01_hyperplane_cap": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.contract01_pureTensor": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.contract01_rank_elim": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.contract0_D1112": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.contract0_D122": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.contract0_eq_sum_slice0": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.contract0_hyperplane_cap": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.contract0_pureTensor": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.contract0_rank_elim": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.contract0_ternaryFam": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.countVal_appendFin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.countVal_consFin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.countVal_eq_cardFin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.countVal_fillModes": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.countVal_oneVar_same": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.countVal_pair2": [
+   "propext"
+  ],
+  "MonomialRank.countVal_sum": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.countVal_swapIdx": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.countVal_triple3": [
+   "propext"
+  ],
+  "MonomialRank.d123_branch1_contra": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.d123_branch2_contra": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.d123_fi_nz_rem": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.d123_pencil_Q_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.decodeBox_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.decodeBox_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.divDiff_const_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.divDiff_pow_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.divDiff_pow_lt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.divDiff_pow_step": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.divDiff_pow_succ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.divDiff_shift": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.divDiff_shift_first": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.divDiff_two_end": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.divDiff_zero": [],
+  "MonomialRank.dotF_add_left": [],
+  "MonomialRank.dotF_lift5": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.dotF_neg_left": [
+   "propext"
+  ],
+  "MonomialRank.dotF_scale_left": [
+   "propext"
+  ],
+  "MonomialRank.dotF_sub_left": [
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.dual_basis_swap": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.eval_D3_ite": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.eval_D4_ite": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.even_flattening_plus_two": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.exists_basis_and_dual": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.exists_nonzero_kernel_field": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.exists_of_cardFin_pos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.exists_sub_avoiding_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.fact_pos": [],
+  "MonomialRank.fin6_four_other": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finProdNat_pos": [],
+  "MonomialRank.finProd_add_split": [],
+  "MonomialRank.finProd_congr": [],
+  "MonomialRank.finProd_const_one": [
+   "propext"
+  ],
+  "MonomialRank.finProd_eq_zero_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finProd_eq_zero_of_exists": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finProd_ite_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finProd_mul": [
+   "Classical.choice",
+   "propext"
+  ],
+  "MonomialRank.finProd_ne_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finProd_split_idx": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finProd_succ": [],
+  "MonomialRank.finProd_succ_first": [
+   "propext"
+  ],
+  "MonomialRank.finProd_swapIdx": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finProd_zero": [],
+  "MonomialRank.finSumNat_add": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSumNat_congr": [
+   "propext"
+  ],
+  "MonomialRank.finSumNat_ite_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSumNat_le_of_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSumNat_succ_first": [
+   "propext"
+  ],
+  "MonomialRank.finSumNat_zero": [
+   "propext"
+  ],
+  "MonomialRank.finSum_2": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSum_3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSum_4": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSum_5": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSum_6": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSum_7": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSum_add": [],
+  "MonomialRank.finSum_add_split": [],
+  "MonomialRank.finSum_bij": [
+   "propext"
+  ],
+  "MonomialRank.finSum_congr": [],
+  "MonomialRank.finSum_const": [],
+  "MonomialRank.finSum_const_zero": [],
+  "MonomialRank.finSum_ite_eq": [
+   "propext"
+  ],
+  "MonomialRank.finSum_ite_eq_right": [
+   "propext"
+  ],
+  "MonomialRank.finSum_mul_left": [
+   "propext"
+  ],
+  "MonomialRank.finSum_mul_right": [
+   "propext"
+  ],
+  "MonomialRank.finSum_neg": [
+   "propext"
+  ],
+  "MonomialRank.finSum_ofInt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSum_prod": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSum_restrict_pred": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSum_split_idx": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSum_sub": [
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.finSum_succ": [],
+  "MonomialRank.finSum_succ_first": [],
+  "MonomialRank.finSum_swap": [
+   "propext"
+  ],
+  "MonomialRank.finSum_swapIdx": [
+   "propext"
+  ],
+  "MonomialRank.finSum_zero": [],
+  "MonomialRank.finToProd_prodToFin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gf2_D11b_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gf2_D122_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gf2_D222_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gf2_charEqTwo": [],
+  "MonomialRank.gf2_perm4_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gf5_D1112_exact_rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gf5_D122_exact_rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gf5_D123_exact_rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gf5_D223_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gf5_D23_exact_rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gf5_perm4_exact_rank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gradQ123_euler": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gradQ123_taylor": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.gradQ123_zero_imp_c4_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.hasTensorRank_drop_zero_tail": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.hasTensorRank_mono": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.hasTensorRank_of_hasSymRank": [
+   "propext"
+  ],
+  "MonomialRank.hasTensorRank_of_weighted": [
+   "propext"
+  ],
+  "MonomialRank.hasTensorRank_pos_of_ne_zero": [],
+  "MonomialRank.hasTensorRank_scale": [
+   "propext"
+  ],
+  "MonomialRank.hasUnmixedRank_of_hasSymRank": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.koszul_choose_ratio": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.lagrangeWeight_castSucc": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.lagrangeWeight_den_ne_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.lagrangeWeight_succ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.le_cardFin_of_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.lift5_removeIdx": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.lift5_skip": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.listSum_add": [
+   "propext"
+  ],
+  "MonomialRank.listSum_append": [
+   "propext"
+  ],
+  "MonomialRank.listSum_congr": [],
+  "MonomialRank.listSum_cons": [],
+  "MonomialRank.listSum_eq_finSum": [
+   "propext"
+  ],
+  "MonomialRank.listSum_eq_of_bij": [
+   "propext"
+  ],
+  "MonomialRank.listSum_flatMap": [
+   "propext"
+  ],
+  "MonomialRank.listSum_ite_eq": [
+   "propext"
+  ],
+  "MonomialRank.listSum_ite_eq_symm": [
+   "propext"
+  ],
+  "MonomialRank.listSum_map": [
+   "propext"
+  ],
+  "MonomialRank.listSum_mul_left": [
+   "propext"
+  ],
+  "MonomialRank.listSum_mul_right": [
+   "propext"
+  ],
+  "MonomialRank.listSum_neg": [
+   "propext"
+  ],
+  "MonomialRank.listSum_nil": [],
+  "MonomialRank.listSum_sub": [
+   "propext"
+  ],
+  "MonomialRank.listSum_swap": [
+   "propext"
+  ],
+  "MonomialRank.listSum_zero": [
+   "propext"
+  ],
+  "MonomialRank.mat_factor_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomialTensor_appendFin_oneVar_sym_L": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomialTensor_appendFin_oneVar_sym_R": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomialTensor_eq_one_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomialTensor_eq_zero_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomialTensor_k2_const_zero_L": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomialTensor_k2_const_zero_R": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomialTensor_swapIdx": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_1112_exact_rank_qrat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_1112_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_112_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_122_exact_rank_qrat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_122_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_123_exact_rank_qrat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_123_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_13_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_222_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_223_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_rank_reduce_coord": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_sym_rank_exact_qrat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_sym_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_unmixed_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_waring_ub_qrat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.monomial_waring_ub_zero_sum": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.ofNat_fact_ne_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.oneVar_swapIdx": [
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.p_spans_F6": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.perm4_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.pi45_nz_of_det45": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.poly1_zero_of_two_roots": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.poly2_zero_of_three_roots": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.poly3_zero_of_four_roots": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.prodSum_factor": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.prodToFin_finToProd": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.prodVec_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.pureTensor_appendFin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.qratZeroSumTuple_distinct": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.qratZeroSumTuple_sum": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.rank1_oneVar_zero_of_ann": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.rawRatRel_refl": [],
+  "MonomialRank.rawRatRel_symm": [],
+  "MonomialRank.rawRatRel_trans": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.removeIdx_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.removeIdx_ne": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.removeIdx_val": [],
+  "MonomialRank.slice0_binaryFam_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice0_binaryFam_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice0_monomialTensor_pos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice0_monomialTensor_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice0_rank_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice0_ternaryFam_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice0_ternaryFam_two": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice0_ternaryFam_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice0_unmixedRank_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice1112_B7_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice1112_rank_ge_6": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice1112_rank_ge_8": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice1112_rank_ge_9": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice122_B5_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice122_rank_ge_3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice122_rank_ge_6": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice122_rank_ge_7": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice123_B5_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice123_rank_ge_3_c2": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice123_rank_ge_4_c1": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice123_rank_ge_4_c3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice123_rank_ge_5": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice123_rank_ge_6": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.slice123_rank_ge_7": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.square_mat_inj_of_surj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.square_mat_surj_of_inj": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.succ_mul_choose_succ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.swapIdx_invol": [
+   "propext"
+  ],
+  "MonomialRank.symPower_eq_prod_pow": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.ternaryFam_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.ternaryFam_zero_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.ternary_11b_exact_rank_qrat": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.ternary_11b_rank_lb": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "MonomialRank.triSum_pos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Split.assemble": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Split.count": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Split.detect": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Split.flip": [],
+  "Split.grow": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Split.miss": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Split.pick": [
+   "propext"
+  ],
+  "Split.rel": [
+   "Quot.sound",
+   "propext"
+  ],
+  "Split.relation": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Split.side": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Split.six": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Split.test": [
+   "Quot.sound",
+   "propext"
+  ],
+  "Split.test_rel": [
+   "Quot.sound",
+   "propext"
+  ],
+  "Split.transposeFits": [
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}

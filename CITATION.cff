@@ -1,0 +1,132 @@
+cff-version: 1.2.0
+message: "Please cite this version of the paper and its accompanying proofs."
+type: software
+title: "Exact Tensor Rank and Comon's Equality for General Mixed-Multiplicity Monomials: Arbitrary-Field Lower Bounds and Complex Equality in Pure-Init Lean 4"
+version: 1.0.0
+date-released: "2026-12-30"
+doi: "10.5281/zenodo.25774612"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25774611"
+    description: "Concept DOI (all versions)"
+authors:
+  - family-names: Crick
+    given-names: Keven
+    email: kevencrick@icloud.com
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+repository-code: "https://github.com/Keven-Crick/general-monomial-comon-theorem-lean4"
+license: Apache-2.0
+references:
+- type: generic
+  title: Ranks of monomials and elementary symmetric polynomials
+  authors:
+  - family-names: Han
+    given-names: Kangjin
+  - family-names: Ju
+    given-names: Jeong-Hoon
+  - family-names: Kim
+    given-names: Taehyeong
+  - family-names: Kim
+    given-names: Yeongrak
+  - family-names: Sim
+    given-names: Saerom
+  year: 2026
+  url: https://arxiv.org/abs/2612.34894v1
+  scope: arXiv:2612.34894v1
+- type: generic
+  title: The tensor rank of the permanent
+  authors:
+  - family-names: Liu
+    given-names: Yilin
+  year: 2026
+  url: https://hexagonmath.org/2611.01113v1
+  scope: hexagon:2611.01113v1
+- type: generic
+  title: The border Waring rank of powers of a square-free monomial
+  authors:
+  - family-names: Liu
+    given-names: Yilin
+  year: 2026
+  url: https://hexagonmath.org/2611.01115v1
+  scope: hexagon:2611.01115v1
+- type: generic
+  title: A 27 × 27 × 27 counterexample to Comon's conjecture
+  authors:
+  - family-names: Lovitz
+    given-names: Benjamin
+  year: 2026
+  url: https://arxiv.org/abs/2609.28292v1
+  scope: arXiv:2609.28292v1
+- type: article
+  title: Symmetric Tensors and Symmetric Tensor Rank
+  authors:
+  - family-names: Comon
+    given-names: Pierre
+  - family-names: Golub
+    given-names: Gene
+  - family-names: Lim
+    given-names: Lek-Heng
+  - family-names: Mourrain
+    given-names: Bernard
+  year: 2008
+  doi: 10.1137/060661569
+  journal: SIAM Journal on Matrix Analysis and Applications
+- type: article
+  title: A Counterexample to Comon's Conjecture
+  authors:
+  - family-names: Shitov
+    given-names: Yaroslav
+  year: 2018
+  doi: 10.1137/17M1131970
+  journal: SIAM Journal on Applied Algebra and Geometry
+- type: article
+  title: 'Erratum: A Counterexample to Comon''s Conjecture'
+  authors:
+  - family-names: Draisma
+    given-names: Jan
+  year: 2024
+  doi: 10.1137/23M1623781
+  journal: SIAM Journal on Applied Algebra and Geometry
+- type: article
+  title: The solution to the Waring problem for monomials and the sum of coprime monomials
+  authors:
+  - family-names: Carlini
+    given-names: Enrico
+  - family-names: Catalisano
+    given-names: Maria Virginia
+  - family-names: Geramita
+    given-names: Anthony V.
+  year: 2012
+  doi: 10.1016/j.jalgebra.2012.07.028
+  journal: Journal of Algebra
+- type: article
+  title: On the Ranks and Border Ranks of Symmetric Tensors
+  authors:
+  - family-names: Landsberg
+    given-names: J. M.
+  - family-names: Teitler
+    given-names: Zach
+  year: 2010
+  doi: 10.1007/s10208-009-9055-3
+  journal: Foundations of Computational Mathematics
+- type: generic
+  title: On the tensor rank of 3× 3 permanent and determinant
+  authors:
+  - family-names: Krishna
+    given-names: Siddharth
+  - family-names: Makam
+    given-names: Visu
+  year: 2018
+  url: https://arxiv.org/abs/1801.00496v1
+  scope: arXiv:1801.00496v1
+- type: article
+  title: On the tensor rank of the 3 × 3 permanent and determinant
+  authors:
+  - family-names: Krishna
+    given-names: Siddharth
+  - family-names: Makam
+    given-names: Visu
+  year: 2021
+  doi: 10.13001/ela.2021.5107
+  journal: The Electronic Journal of Linear Algebra
